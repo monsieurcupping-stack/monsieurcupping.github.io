@@ -134,7 +134,7 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 </div>
 <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap">
 <a href="tel:+33761831586" style="flex: 1 1 140px; text-align: center; padding: 13px; border: 1px solid #161412; color: #161412; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px">Appeler</a>
-<a href="reserver.html" onClick="{{ closeBook }}" style="flex: 1 1 140px; text-align: center; padding: 13px; border: 1px solid #E3D9CA; color: #161412; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px">Formulaire en ligne</a>
+<a href="reserver.html" onClick="{{ versForm }}" style="flex: 1 1 140px; text-align: center; padding: 13px; border: 1px solid #E3D9CA; color: #161412; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px">Formulaire en ligne</a>
 </div>
 </div>
 </div>
@@ -325,12 +325,12 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 
 <fieldset style="border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
 <legend style="font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #7E5F2E; margin-bottom: 12px">Vos coordonnées</legend>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A443D">Prénom<input class="mc-input" type="text" name="prenom" autocomplete="given-name" required="{{ true }}" style="font-family: inherit; font-size: 15px; padding: 13px 14px; border: 1px solid #D8CDBB; border-radius: 2px; background: #FAF7F2; color: #161412"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A443D">Téléphone<input class="mc-input" type="tel" name="tel" autocomplete="tel" required="{{ true }}" style="font-family: inherit; font-size: 15px; padding: 13px 14px; border: 1px solid #D8CDBB; border-radius: 2px; background: #FAF7F2; color: #161412"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A443D">Ville<input class="mc-input" type="text" name="ville" autocomplete="address-level2" style="font-family: inherit; font-size: 15px; padding: 13px 14px; border: 1px solid #D8CDBB; border-radius: 2px; background: #FAF7F2; color: #161412"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A443D">Créneaux souhaités<input class="mc-input" type="text" name="creneaux" placeholder="Ex. samedi matin, dimanche après-midi" style="font-family: inherit; font-size: 15px; padding: 13px 14px; border: 1px solid #D8CDBB; border-radius: 2px; background: #FAF7F2; color: #161412"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A443D">Prénom<input class="mc-input" type="text" name="prenom" value="{{ cPrenom }}" onChange="{{ setPrenom }}" autocomplete="given-name" required="{{ true }}" style="font-family: inherit; font-size: 15px; padding: 13px 14px; border: 1px solid #D8CDBB; border-radius: 2px; background: #FAF7F2; color: #161412"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A443D">Téléphone<input class="mc-input" type="tel" name="tel" value="{{ cTel }}" onChange="{{ setTel }}" autocomplete="tel" required="{{ true }}" style="font-family: inherit; font-size: 15px; padding: 13px 14px; border: 1px solid #D8CDBB; border-radius: 2px; background: #FAF7F2; color: #161412"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A443D">Ville<input class="mc-input" type="text" name="ville" value="{{ cVille }}" onChange="{{ setVilleClient }}" autocomplete="address-level2" style="font-family: inherit; font-size: 15px; padding: 13px 14px; border: 1px solid #D8CDBB; border-radius: 2px; background: #FAF7F2; color: #161412"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A443D">Créneaux souhaités<input class="mc-input" type="text" name="creneaux" value="{{ cCreneaux }}" onChange="{{ setCreneaux }}" placeholder="Ex. samedi matin, dimanche après-midi" style="font-family: inherit; font-size: 15px; padding: 13px 14px; border: 1px solid #D8CDBB; border-radius: 2px; background: #FAF7F2; color: #161412"></label>
 </fieldset>
-<p style="margin: -8px 0 0; color: #4A443D; font-size: 12px">Vos coordonnées servent uniquement à vous recontacter pour cette demande. <a href="infos.html">Confidentialité</a></p>
+<p style="margin: -8px 0 0; color: #4A443D; font-size: 12px">Vos coordonnées servent uniquement à vous recontacter pour cette demande. <a href="infos.html#confidentialite">Confidentialité</a></p>
 
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid #E3D9CA; padding-top: 22px">
 <div>
@@ -378,10 +378,10 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 </div>
 <div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px">
 <p style="margin: 0 0 6px; color: #FFFFFF; font-weight: 600">Informations</p>
-<a href="infos.html" style="color: #CFC7BB; text-decoration: none">Mentions légales</a>
-<a href="infos.html" style="color: #CFC7BB; text-decoration: none">Conditions générales</a>
-<a href="infos.html" style="color: #CFC7BB; text-decoration: none">Conditions de location</a>
-<a href="infos.html" style="color: #CFC7BB; text-decoration: none">Confidentialité</a>
+<a href="infos.html#mentions" style="color: #CFC7BB; text-decoration: none">Mentions légales</a>
+<a href="infos.html#cgv" style="color: #CFC7BB; text-decoration: none">Conditions générales</a>
+<a href="infos.html#location" style="color: #CFC7BB; text-decoration: none">Conditions de location</a>
+<a href="infos.html#confidentialite" style="color: #CFC7BB; text-decoration: none">Confidentialité</a>
 </div>
 </div>
 <div style="max-width: 1320px; margin: 40px auto 0; padding-top: 26px; border-top: 1px solid rgba(255,255,255,0.12)">
@@ -394,7 +394,26 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 </template>
 <script>
 
+/* Mémoire des choix du client d'une page à l'autre (onglet en cours seulement, sans nom ni téléphone). */
+const MC_CHOIX = ['kind', 'chosen', 'formule', 'lieu', 'pers', 'opts', 'locItem', 'locDuree', 'duree', 'remise', 'giftF', 'giftTo', 'giftMsg'];
+const MC_SAISIE = ['cPrenom', 'cTel', 'cVille', 'cCreneaux'];
+const MC_PAGE = (window.location.pathname.split('/').pop() || '').replace(/\.html$/, '') || 'index';
+const mcLire = (k) => { try { return JSON.parse(window.sessionStorage.getItem(k)) || null; } catch (e) { return null; } };
+const mcEcrire = (k, v) => { try { window.sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const mcChoixGardes = (base) => { const v = mcLire('mc_choix') || {}, r = {}; MC_CHOIX.forEach((k) => { if (k in v && typeof v[k] === typeof base[k]) r[k] = v[k]; }); return r; };
+/* état à ouvrir sur la page d'arrivée (question de la FAQ, avis, sportif) */
+const mcVers = (href, st) => { const page = String(href).split('#')[0].replace(/\.html$/, ''); const r = {}; ['faq', 'reviewsOpen', 'athlete', 'athImg'].forEach((k) => { if (st && k in st) r[k] = st[k]; }); if (page && page !== MC_PAGE && Object.keys(r).length) mcEcrire('mc_vers', { page, st: r }); };
+const mcCopier = (texte) => {
+  const secours = () => { try { const z = document.createElement('textarea'); z.value = texte; z.setAttribute('readonly', ''); z.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(z); z.select(); const ok = document.execCommand('copy'); z.remove(); return ok; } catch (e) { return false; } };
+  try { return navigator.clipboard.writeText(texte).then(() => true, secours); } catch (e) { return Promise.resolve(secours()); }
+};
+
 class Component extends DCLogic {
+  setState(u) {
+    if (u && typeof u === 'object' && MC_CHOIX.concat(MC_SAISIE).some((k) => k in u)) u = Object.assign({ formCopied: false, copied: false }, u);
+    super.setState(u);
+    const v = {}; MC_CHOIX.forEach((k) => { v[k] = this.state[k]; }); mcEcrire('mc_choix', v);
+  }
   constructor(props) {
     super(props);
     this.state = {
@@ -406,13 +425,19 @@ class Component extends DCLogic {
       story: 0, duree: 'semaine', collab: -1, ville: '', faq: -1,
       giftF: 'ultimate', giftTo: '', giftMsg: '',
       kind: 'full', lieu: 'place', pers: 1, opts: { jolt: false, pad: false, ventouses: false },
-      locItem: 'total', locDuree: 'semaine', remise: 'place', sent: false
+      locItem: 'total', locDuree: 'semaine', remise: 'place', sent: false,
+      chosen: false, cPrenom: '', cTel: '', cVille: '', cCreneaux: ''
     };
+    Object.assign(this.state, mcChoixGardes(this.state));
+    const vers = mcLire('mc_vers');
+    if (vers && vers.page === MC_PAGE) { Object.assign(this.state, vers.st); try { window.sessionStorage.removeItem('mc_vers'); } catch (e) {} }
   }
   componentDidMount() {
     this.tHero = setInterval(() => this.setState((s) => ({ hero: (s.hero + 1) % 5 })), 5500);
-    this.onHash = () => { try { const h = (window.location.hash || '').slice(1); if (['basic', 'full', 'ultimate'].indexOf(h) >= 0) { this.setState({ formule: h }); setTimeout(() => { const el = document.getElementById('seances'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 320); } } catch (e) {} };
+    this.onHash = () => { try { const h = (window.location.hash || '').slice(1); if (['basic', 'full', 'ultimate'].indexOf(h) >= 0) { this.setState({ formule: h, kind: h, chosen: true }); setTimeout(() => { const el = document.getElementById('seances'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 320); } } catch (e) {} };
     window.addEventListener('hashchange', this.onHash); this.onHash();
+    /* retour arrière du téléphone : on reprend les derniers choix */
+    window.addEventListener('pageshow', (e) => { if (e.persisted) this.setState(mcChoixGardes(this.state)); });
 
   }
   componentWillUnmount() {
@@ -444,7 +469,7 @@ class Component extends DCLogic {
     ];
     const DUREES = {
       semaine: { label: 'Semaine', sub: 'Du lundi au jeudi', per: 'Lundi → jeudi' },
-      weekend: { label: 'Week-end', sub: 'Du vendredi au dimanche', per: 'Vendredi → dimanche' }
+      weekend: { label: 'Week-end', sub: 'Du vendredi au lundi', per: 'Vendredi → lundi' }
     };
     const PACKS = [
       { k: 'detente', tag: 'Tête, nuque, dos', name: 'Pack Détente', text: 'Pour couper le soir, après les écrans, le volant ou une journée chargée.', items: ['Masque chauffant massant', 'Masseur de nuque', 'Pistolet de massage chaud et froid Renpho'], img: '', p: { semaine: 40, weekend: 40 }, caution: 100 },
@@ -452,7 +477,6 @@ class Component extends DCLogic {
       { k: 'total', tag: 'Tout le matériel', name: 'Pack Total', text: 'Les deux packs réunis : la récupération complète, de la tête aux pieds.', items: ['Bottes de compression Jolt et pad froid', 'Pistolet de massage Renpho', 'Masseur de nuque', 'Les deux masques chauffants'], img: '', p: { semaine: 75, weekend: 75 }, unit: 90, caution: 250, star: true }
     ];
     const packBy = (k) => PACKS.find((x) => x.k === k) || PACKS[2];
-    const bookMsg = 'Bonjour Monsieur Cupping, ' + (SEANCES[s.kind] ? 'je souhaite réserver une séance ' + SEANCES[s.kind].name + ' ce week-end.' : s.kind === 'location' ? 'je souhaite louer le ' + packBy(s.locItem).name + '.' : 'je souhaite offrir une carte cadeau.');
     const lieuData = [{ k: 'place', name: 'Sur place', fee: 0 }, { k: 'd15', name: 'Chez moi ≤ 15 km', fee: 5 }, { k: 'd25', name: 'Chez moi 15-25 km', fee: 10 }];
 
     // ---------- Menu ----------
@@ -464,10 +488,10 @@ class Component extends DCLogic {
         { label: 'Les bienfaits', sub: 'Ce que le cupping apporte', href: 'index.html#essentiel', st: {} },
         { label: 'Réserver ma séance', sub: 'Prix calculé en direct', href: 'reserver.html', st: {} } ] },
       { k: 'location', label: 'Location', hint: 'Toute la semaine', items: [
-        { label: 'Pack Détente', sub: 'Masque, nuque, pistolet', href: 'location.html', st: {} },
-        { label: 'Pack Jambes légères', sub: 'Bottes Jolt, pad froid, masque', href: 'location.html', st: {} },
-        { label: 'Pack Total', sub: 'Tout le matériel', href: 'location.html', st: {} },
-        { label: 'Week-end', sub: 'Du vendredi au dimanche', href: 'location.html', st: { duree: 'weekend' } } ] },
+        { label: 'Pack Détente', sub: 'Masque, nuque, pistolet', href: 'location.html', st: { kind: 'location', locItem: 'detente', chosen: true } },
+        { label: 'Pack Jambes légères', sub: 'Bottes Jolt, pad froid, masque', href: 'location.html', st: { kind: 'location', locItem: 'jambes', chosen: true } },
+        { label: 'Pack Total', sub: 'Tout le matériel', href: 'location.html', st: { kind: 'location', locItem: 'total', chosen: true } },
+        { label: 'Week-end', sub: 'Du vendredi au lundi', href: 'location.html', st: { duree: 'weekend', locDuree: 'weekend' } } ] },
       { k: 'offrir', label: 'Offrir', hint: 'Cadeaux', items: [
         { label: 'Carte cadeau', sub: 'Basic, Full ou Ultimate', href: 'offrir.html', st: {} } ] },
       { k: 'pros', label: 'Sportifs pros', hint: 'Ils me font confiance', items: [
@@ -495,7 +519,7 @@ class Component extends DCLogic {
       const open = s.group === g.k;
       return { ...g, open, expanded: open ? 'true' : 'false', sign: open ? '−' : '+',
         toggle: () => { if (open) { const M = { seances: 'seances.html', location: 'location.html', offrir: 'offrir.html', pros: 'a-propos.html#confiance', partenaires: 'partenariats.html', qui: 'a-propos.html', regles: 'a-propos.html#reglement', contact: 'reserver.html' }; this.setState({ menu: false }); try { window.location.href = M[g.k] || 'index.html'; } catch (e) {} } else { this.setState({ group: g.k }); } },
-        items: g.items.map((it) => ({ ...it, go: () => this.setState({ ...it.st, menu: false }) })) };
+        items: g.items.map((it) => ({ ...it, go: () => { mcVers(it.href, it.st); const seance = it.label === 'Réserver ma séance' && !SEANCES[this.state.kind] ? { kind: this.state.formule, chosen: true } : {}; this.setState({ ...it.st, ...seance, menu: false }); } })) };
     });
 
     // ---------- Hero ----------
@@ -540,7 +564,7 @@ class Component extends DCLogic {
         steps: [{ n: '01', t: 'Tout le contenu du Full', d: 'Massage, Theragun Pro, massage et pose de ventouses.' }, { n: '02', t: 'Casque chauffant massant', d: 'Chaleur douce et massage de la tête pendant la séance.' }, { n: '03', t: 'L’avant du corps', d: 'Pectoraux, épaules, bras : massage et ventouses pour un relâchement complet.' }] }
     ].map((f, i) => ({ ...f, name: SEANCES[f.k].name, prix: SEANCES[f.k].p[0], duo: 'À deux : ' + SEANCES[f.k].p[1] + ' € par personne',
       review: ordered[3 + i], on: s.formule === f.k, off: s.formule !== f.k,
-      pick: () => this.setState({ formule: f.k }), book: () => this.setState({ kind: f.k }) }));
+      pick: () => this.setState({ formule: f.k, kind: f.k, chosen: true }), book: () => this.setState({ formule: f.k, kind: f.k, chosen: true }) }));
     const options = OPTS.map((o) => ({ icon: o.icon, name: o.name, desc: o.desc, price: '+' + o.price + ' €' }));
 
     // ---------- Séance de l'intérieur ----------
@@ -552,7 +576,7 @@ class Component extends DCLogic {
     ].map((st, i) => ({ ...st, n: '0' + (i + 1), short: ['Massage', 'Theragun', 'Massage ventouses', 'Pose de ventouses'][i], on: s.story === i, off: s.story !== i, op: s.story === i ? 1 : 0, pre: s.story === i ? 'auto' : 'metadata', pick: () => this.setState({ story: i }), ref: (el) => { if (!el) return; el.muted = true; if (s.story === i) { if (!el._mcOn) { el._mcOn = true; try { el.currentTime = 0; } catch (e) {} } const pr = el.play && el.play(); if (pr && pr.catch) pr.catch(() => {}); } else { el._mcOn = false; if (el.pause && !el.paused) el.pause(); } } }));
 
     // ---------- Location ----------
-    const durees = ['semaine', 'weekend'].map((k) => ({ k, label: DUREES[k].label, sub: DUREES[k].sub, on: s.duree === k, off: s.duree !== k, pick: () => this.setState({ duree: k }) }));
+    const durees = ['semaine', 'weekend'].map((k) => ({ k, label: DUREES[k].label, sub: DUREES[k].sub, on: s.duree === k, off: s.duree !== k, pick: () => this.setState({ duree: k, locDuree: k }) }));
     const curDuree = DUREES[s.duree] ? s.duree : 'semaine';
     const dureeNote = curDuree === 'semaine' ? 'Semaine : remise le lundi, retour le jeudi. Même prix que le week-end.'
       : 'Week-end : remise le vendredi, je récupère le matériel le lundi. Même prix que la semaine.';
@@ -560,7 +584,7 @@ class Component extends DCLogic {
       bg: x.star ? '#161412' : '#FFFFFF', fg: x.star ? '#FFFFFF' : '#161412', line: x.star ? 'rgba(255,255,255,0.14)' : '#E3D9CA',
       muted: x.star ? '#D9D2C7' : '#4A443D', accent: x.star ? '#E9D9B8' : '#7E5F2E',
       items: x.items.map((it) => ({ t: it })), price: x.p[curDuree], per: DUREES[curDuree].per, hasUnit: !!x.unit, unit: x.unit || '', unitNote: x.unit ? 'Détente + Jambes séparés : ' + x.unit + ' € · ' : '',
-      book: () => this.setState({ kind: 'location', locItem: x.k, locDuree: curDuree }) }));
+      book: () => this.setState({ kind: 'location', locItem: x.k, locDuree: curDuree, chosen: true }) }));
     const locSteps = [
       { n: '01', t: 'Vous réservez', d: 'Un pack, pour la semaine ou le week-end.' },
       { n: '02', t: 'Je vous le remets', d: 'Désinfecté, chargé, avec une démonstration.' },
@@ -639,7 +663,7 @@ class Component extends DCLogic {
     // ---------- Offrir ----------
     const giftData = [{ k: 'basic', name: 'Basic', price: '35 €' }, { k: 'full', name: 'Full', price: '45 €' }, { k: 'ultimate', name: 'Ultimate', price: '55 €' }];
     const gSel = giftData.find((g) => g.k === s.giftF) || giftData[2];
-    const giftOpts = giftData.map((g) => ({ ...g, on: s.giftF === g.k, off: s.giftF !== g.k, pick: () => this.setState({ giftF: g.k }) }));
+    const giftOpts = giftData.map((g) => ({ ...g, on: s.giftF === g.k, off: s.giftF !== g.k, pick: () => this.setState({ giftF: g.k, kind: 'cadeau', chosen: true }) }));
 
     // ---------- FAQ ----------
     const faqData = [
@@ -656,16 +680,16 @@ class Component extends DCLogic {
     const formKinds = [
       { k: 'basic', name: 'Basic', sub: '35 €' }, { k: 'full', name: 'Full', sub: '45 €' }, { k: 'ultimate', name: 'Ultimate', sub: '55 €' },
       { k: 'location', name: 'Location', sub: 'Matériel' }, { k: 'cadeau', name: 'Carte cadeau', sub: 'À offrir' }
-    ].map((o) => ({ ...o, on: s.kind === o.k, off: s.kind !== o.k, pick: () => this.setState({ kind: o.k }) }));
-    const lieux = lieuData.map((o) => ({ ...o, on: s.lieu === o.k, off: s.lieu !== o.k, pick: () => this.setState({ lieu: o.k }) }));
-    const personnes = [{ n: 1, name: '1 personne' }, { n: 2, name: '2 personnes' }].map((o) => ({ ...o, on: s.pers === o.n, off: s.pers !== o.n, pick: () => this.setState({ pers: o.n }) }));
-    const optChecks = OPTS.map((o) => ({ icon: o.icon, label: o.name + ' (+' + o.price + ' €)', checked: !!s.opts[o.k], toggle: () => this.setState({ opts: { ...s.opts, [o.k]: !s.opts[o.k] } }) }));
+    ].map((o) => ({ ...o, on: s.kind === o.k, off: s.kind !== o.k, pick: () => this.setState(SEANCES[o.k] ? { kind: o.k, formule: o.k, chosen: true } : { kind: o.k, chosen: true }) }));
+    const lieux = lieuData.map((o) => ({ ...o, on: s.lieu === o.k, off: s.lieu !== o.k, pick: () => this.setState({ lieu: o.k, chosen: true }) }));
+    const personnes = [{ n: 1, name: '1 personne' }, { n: 2, name: '2 personnes' }].map((o) => ({ ...o, on: s.pers === o.n, off: s.pers !== o.n, pick: () => this.setState({ pers: o.n, chosen: true }) }));
+    const optChecks = OPTS.map((o) => ({ icon: o.icon, label: o.name + ' (+' + o.price + ' €)', checked: !!s.opts[o.k], toggle: () => this.setState({ opts: { ...this.state.opts, [o.k]: !this.state.opts[o.k] }, chosen: true }) }));
     const effDuree = DUREES[s.locDuree] ? s.locDuree : 'semaine';
     const locChoices = PACKS.map((x) => ({ k: x.k, label: x.name + ' · ' + x.items.length + ' éléments' }));
-    const formDurees = ['semaine', 'weekend'].map((k) => ({ label: DUREES[k].label, sub: DUREES[k].sub, on: effDuree === k, off: effDuree !== k, pick: () => this.setState({ locDuree: k }) }));
+    const formDurees = ['semaine', 'weekend'].map((k) => ({ label: DUREES[k].label, sub: DUREES[k].sub, on: effDuree === k, off: effDuree !== k, pick: () => this.setState({ locDuree: k, duree: k, chosen: true }) }));
     const livFee = vSel.km === 0 ? 0 : vSel.km <= 15 ? 5 : 10;
     const remiseData = [{ k: 'place', name: 'Je récupère à Noyelles-Godault', fee: 0 }, { k: 'l15', name: 'Livraison ≤ 15 km (+5 €)', fee: 5 }, { k: 'l25', name: 'Livraison 15-25 km (+10 €)', fee: 10 }];
-    const remises = remiseData.map((o) => ({ ...o, on: s.remise === o.k, off: s.remise !== o.k, pick: () => this.setState({ remise: o.k }) }));
+    const remises = remiseData.map((o) => ({ ...o, on: s.remise === o.k, off: s.remise !== o.k, pick: () => this.setState({ remise: o.k, chosen: true }) }));
 
     let totalLabel = '', detail = '';
     if (isSeance) {
@@ -685,13 +709,45 @@ class Component extends DCLogic {
       detail = 'Carte cadeau ' + gSel.name + ' · valable 6 mois';
     }
 
-    const formMsg = (f) => { const g = (k) => (f && f[k] && f[k].value ? f[k].value.trim() : '');
-const lines = ['Bonjour Monsieur Cupping, voici ma demande :', '• ' + detail, '• Estimation : ' + totalLabel];
-        if (isSeance) lines.push('• Lieu : ' + lieuData.find((l) => l.k === s.lieu).name);
-        if (g('prenom')) lines.push('• Prénom : ' + g('prenom')); if (g('tel')) lines.push('• Téléphone : ' + g('tel'));
-        if (g('ville')) lines.push('• Ville : ' + g('ville')); if (g('creneaux')) lines.push('• Créneaux : ' + g('creneaux'));
-        if (s.kind === 'cadeau' && s.giftTo) lines.push('• Pour : ' + s.giftTo + (s.giftMsg ? ' (« ' + s.giftMsg + ' »)' : ''));
-        return lines.join('\n'); };
+    /* lignes qui décrivent exactement les choix affichés */
+    const demande = () => {
+      if (isSeance) {
+        const p = SEANCES[s.kind].p[s.pers === 2 ? 1 : 0];
+        const choisies = OPTS.filter((o) => s.opts[o.k]).map((o) => o.name + ' (+' + o.price + ' €' + (s.pers === 2 ? ' × 2' : '') + ')');
+        const l = lieuData.find((x) => x.k === s.lieu) || lieuData[0];
+        return ['Séance ' + SEANCES[s.kind].name + ' : ' + p + ' € × ' + s.pers + (s.pers === 2 ? ' personnes' : ' personne')]
+          .concat(choisies.length ? ['Options : ' + choisies.join(', ')] : [])
+          .concat(['Lieu : ' + l.name + (l.fee ? ' (+' + l.fee + ' €)' : '')]);
+      }
+      if (s.kind === 'location') {
+        const item = packBy(s.locItem), r = remiseData.find((x) => x.k === s.remise) || remiseData[0];
+        return ['Location : ' + item.name + ' · ' + DUREES[effDuree].label.toLowerCase(), 'Remise : ' + r.name, 'Caution : ' + item.caution + ' € (empreinte bancaire)'];
+      }
+      return ['Carte cadeau ' + gSel.name + ' · valable 6 mois']
+        .concat(s.giftTo.trim() ? ['Pour : ' + s.giftTo.trim()] : [])
+        .concat(s.giftMsg.trim() ? ['Message : « ' + s.giftMsg.trim() + ' »'] : []);
+    };
+    const formMsg = (f) => { const g = (k, st) => (f && f[k] && f[k].value ? f[k].value : st).trim();
+      const lines = ['Bonjour Monsieur Cupping, voici ma demande :'].concat(demande().map((x) => '• ' + x), ['• Estimation : ' + totalLabel]);
+      [['Prénom', 'prenom', s.cPrenom], ['Téléphone', 'tel', s.cTel], ['Ville', 'ville', s.cVille], ['Créneaux', 'creneaux', s.cCreneaux]]
+        .forEach((c) => { const v = g(c[1], c[2]); if (v) lines.push('• ' + c[0] + ' : ' + v); });
+      return lines.join('\n'); };
+
+    /* message rapide (bouton « Réserver ») : il reprend le choix en cours */
+    const famille = isSeance ? 'seances' : s.kind === 'location' ? 'location' : 'offrir';
+    const horsSujet = (['seances', 'location', 'offrir'].indexOf(MC_PAGE) >= 0 && MC_PAGE !== famille) || (s.bookOpen && s.bookSeance && !isSeance && MC_PAGE !== 'reserver' && MC_PAGE !== 'location' && MC_PAGE !== 'offrir');
+    let bookMsg;
+    if (MC_PAGE === 'reserver') bookMsg = formMsg(null);
+    else if (s.chosen && !horsSujet) bookMsg = 'Bonjour Monsieur Cupping, voici ma demande : ' + demande().concat(['Estimation : ' + totalLabel]).join(' · ');
+    else bookMsg = 'Bonjour Monsieur Cupping, ' + (MC_PAGE === 'seances' ? 'je souhaite réserver une séance ' + SEANCES[s.formule].name + '.' : MC_PAGE === 'location' ? 'je souhaite louer un pack de récupération.' : MC_PAGE === 'offrir' ? 'je souhaite offrir une carte cadeau ' + gSel.name + '.' : 'je souhaite réserver une séance.');
+    /* à l'ouverture, le formulaire suit la page sur laquelle on se trouve */
+    const suivrePage = (libelle) => {
+      const c = this.state, seance = !!SEANCES[c.kind];
+      if (MC_PAGE === 'location') return c.kind === 'location' ? {} : { kind: 'location', locDuree: c.duree, chosen: false };
+      if (MC_PAGE === 'offrir') return c.kind === 'cadeau' ? {} : { kind: 'cadeau', chosen: true };
+      if (!seance && (MC_PAGE === 'seances' || /séance/i.test(libelle))) return { kind: c.formule, chosen: MC_PAGE === 'seances' };
+      return {};
+    };
     return {
       menuOpen: s.menu, openMenu: () => this.setState({ menu: true, group: '' }), closeMenu: () => this.setState({ menu: false }), menuGroups,
       heroPhotos: true, heroSlides,
@@ -710,16 +766,16 @@ const lines = ['Bonjour Monsieur Cupping, voici ma demande :', '• ' + detail, 
       topReviews, allReviews: ordered, locReview: ordered[6], zoneReview: ordered[7], bookReview: ordered[8],
       reviewsOpen: s.reviewsOpen, openReviews: () => this.setState({ reviewsOpen: true }), closeReviews: () => this.setState({ reviewsOpen: false }),
       athletes,
-      bookOpen: s.bookOpen, openBook: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ bookOpen: true, menu: false, copied: false }); }, closeBook: () => this.setState({ bookOpen: false }),
+      bookOpen: s.bookOpen, openBook: (e) => { if (e && e.preventDefault) e.preventDefault(); this._libelle = (e && e.currentTarget && e.currentTarget.textContent) || ''; this.setState({ bookSeance: /séance/i.test(this._libelle), bookOpen: true, menu: false, copied: false }); }, versForm: () => this.setState({ ...suivrePage(this._libelle || ''), bookOpen: false }), closeBook: () => this.setState({ bookOpen: false }),
       bookMsg, copyLabel: s.copied ? 'Copié ✓' : 'Copier',
-      copyMsg: () => { try { navigator.clipboard.writeText(bookMsg); } catch (e) {} this.setState({ copied: true }); },
+      copyMsg: () => { mcCopier(bookMsg).then((ok) => { if (ok) this.setState({ copied: true }); }); },
       showReel: !!reel, reel: reel || { src: '', poster: '', alt: '' },
       prevAthlete: () => this.setState({ athlete: (s.athlete + ATH.length - 1) % ATH.length, athImg: 0 }), nextAthlete: () => this.setState({ athlete: (s.athlete + 1) % ATH.length, athImg: 0 }),
-      stars: ATH.map((x, i) => ({ ...x, i })).filter((x) => x.star).map((x) => ({ hasVid: (x.gallery || []).some((g) => g.vid), name: x.name, status: x.status, hasRec: !!x.record, record: x.record || '', title: x.title || '', img: x.gallery[0].src, alt: x.gallery[0].alt, pos: x.gallery[0].pos, see: () => this.setState({ athlete: x.i, athImg: 1 }) })),
+      stars: ATH.map((x, i) => ({ ...x, i })).filter((x) => x.star).map((x) => ({ hasVid: (x.gallery || []).some((g) => g.vid), name: x.name, status: x.status, hasRec: !!x.record, record: x.record || '', title: x.title || '', img: x.gallery[0].src, alt: x.gallery[0].alt, pos: x.gallery[0].pos, see: () => { const st = { athlete: x.i, athImg: 1 }; mcVers('a-propos.html', st); this.setState(st); } })),
       formules, options,
       storySteps, prevStep: () => this.setState({ story: (s.story + 3) % 4 }), nextStep: () => this.setState({ story: (s.story + 1) % 4 }), storyNum: '0' + (s.story + 1),
       durees, dureeNote, packs, locSteps,
-      bookDetente: () => this.setState({ kind: 'location', locItem: 'detente' }),
+      bookDetente: () => this.setState({ kind: 'location', locItem: 'detente', locDuree: curDuree, chosen: true }),
       praticienImg: B + '7e91f402d214dc5810431761c1e13baf.jpg',
       essentiel: [
         { img: B + '0706b86a58e62e585a9d552b6237a5e9.jpg', pos: '50% 50%', t: 'Dos relâché', d: 'La nuque et le dos se libèrent.' },
@@ -739,8 +795,8 @@ const lines = ['Bonjour Monsieur Cupping, voici ma demande :', '• ' + detail, 
       places,
       giftOpts, giftName: gSel.name, giftPrice: gSel.price, giftTo: s.giftTo, giftMsg: s.giftMsg,
       giftToLabel: s.giftTo || 'la personne de votre choix', giftMsgLabel: s.giftMsg || 'Votre message ici',
-      setGiftTo: (e) => this.setState({ giftTo: e.target.value }), setGiftMsg: (e) => this.setState({ giftMsg: e.target.value }),
-      bookGift: () => this.setState({ kind: 'cadeau' }),
+      setGiftTo: (e) => this.setState({ giftTo: e.target.value, kind: 'cadeau', chosen: true }), setGiftMsg: (e) => this.setState({ giftMsg: e.target.value, kind: 'cadeau', chosen: true }),
+      bookGift: () => this.setState({ kind: 'cadeau', chosen: true }),
       stamps: [0, 1, 2, 3, 4, 5].map((i) => ({ full: i < 3, empty: i >= 3 && i < 5, gift: i === 5 })),
       engagements: [
         { title: 'Ventouses sèches', text: 'Aucune incision, aucune saignée.' },
@@ -762,12 +818,16 @@ const lines = ['Bonjour Monsieur Cupping, voici ma demande :', '• ' + detail, 
       sent: s.sent, notSent: !s.sent,
       submit: (e) => { if (e && e.preventDefault) e.preventDefault();
         const f = e && e.target && e.target.elements ? e.target.elements : {}; const url = 'https://wa.me/33761831586?text=' + encodeURIComponent(formMsg(f));
-        try { window.open(url, '_blank', 'noopener') || (window.location.href = url); } catch (err) { window.location.href = url; }
+        let w = null; try { w = window.open(url, '_blank'); if (w) w.opener = null; } catch (err) {}
+        if (!w) window.location.href = url;
         this.setState({ sent: true }); },
       copyForm: (e) => { const fm = e && e.target && e.target.closest ? e.target.closest('form') : null; const msg = formMsg(fm ? fm.elements : {});
-        try { navigator.clipboard.writeText(msg); } catch (err) {} this.setState({ formCopied: true }); },
+        mcCopier(msg).then((ok) => { if (ok) this.setState({ formCopied: true }); }); },
       formCopied: !!s.formCopied,
-      reset: () => this.setState({ sent: false, formCopied: false }),
+      cPrenom: s.cPrenom, cTel: s.cTel, cVille: s.cVille, cCreneaux: s.cCreneaux,
+      setPrenom: (e) => this.setState({ cPrenom: e.target.value }), setTel: (e) => this.setState({ cTel: e.target.value }),
+      setVilleClient: (e) => this.setState({ cVille: e.target.value }), setCreneaux: (e) => this.setState({ cCreneaux: e.target.value }),
+      reset: () => this.setState({ sent: false, formCopied: false, cPrenom: '', cTel: '', cVille: '', cCreneaux: '' }),
       insta: rot([
         { src: P.feu, alt: 'Cupping au feu' }, { src: P.vb1, alt: 'Marques de ventouses après une séance' }, { src: P.thera1, alt: 'Theragun sur le dos' },
         { src: P.mTable, alt: 'Massage des épaules' }, { src: P.jolt, alt: 'Bottes de compression Jolt' }, { src: P.vb2, alt: 'Pose de ventouses' }
