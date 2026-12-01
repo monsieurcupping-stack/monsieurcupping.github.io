@@ -129,7 +129,7 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 <a href="https://ig.me/m/monsieur.cupping" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: #FFFFFF; color: #161412; text-decoration: none; border: 1px solid #E3D9CA; border-radius: 4px; min-height: 56px"><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"></rect><circle cx="12" cy="12" r="3.6"></circle></svg></span><span style="flex: 1"><strong style="display: block; font-size: 15px">Instagram</strong><span style="font-size: 12px; color: #4A443D">@monsieur.cupping · message privé</span></span><span aria-hidden="true">→</span></a>
 </div>
 <div style="margin-top: 14px; padding: 12px 14px; background: #F2ECE2; border-radius: 4px; display: flex; gap: 12px; align-items: center">
-<p style="margin: 0; flex: 1; font-size: 13px; color: #3E3832">Pour Snap ou Insta, copiez ce message : <em>« {{ bookMsg }} »</em></p>
+<div style="flex: 1; min-width: 0; font-size: 13px; color: #3E3832"><p style="margin: 0 0 4px">Pour Snap ou Insta, copiez ce message :</p><p style="margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden"><em>« {{ bookMsg }} »</em></p></div>
 <button type="button" onClick="{{ copyMsg }}" style="flex-shrink: 0; font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 10px 12px; border: 1px solid #161412; background: transparent; border-radius: 2px; cursor: pointer; min-height: 40px">{{ copyLabel }}</button>
 </div>
 <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap">
@@ -228,7 +228,7 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 <div style="max-width: 1320px; margin: 0 auto">
 <p style="margin: 0 0 12px; color: #D9BC8A; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase">Location</p>
 <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(38px, 6vw, 68px); line-height: 1.02">La récupération, chez vous.</h1>
-<p style="margin: 14px 0 0; max-width: 620px; color: #CFC7BB">Bottes de compression, pistolet de massage, masques chauffants. Toute la semaine, pour tous.</p>
+<p style="margin: 14px 0 0; max-width: 620px; color: #CFC7BB">Bottes de compression, pistolet de massage, masques chauffants (le blanc fait aussi froid). Toute la semaine, pour tous.</p>
 </div>
 </header>
 <!-- 5. LOCATION -->
@@ -337,7 +337,7 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 <script>
 
 /* Mémoire des choix du client d'une page à l'autre (onglet en cours seulement, sans nom ni téléphone). */
-const MC_CHOIX = ['kind', 'chosen', 'formule', 'lieu', 'pers', 'opts', 'locItem', 'locDuree', 'duree', 'remise', 'giftF', 'giftTo', 'giftMsg'];
+const MC_CHOIX = ['kind', 'chosen', 'formule', 'lieu', 'pers', 'opts', 'locItem', 'locDuree', 'duree', 'remise', 'avecSeance', 'giftF', 'giftTo', 'giftMsg'];
 const MC_SAISIE = ['cPrenom', 'cTel', 'cVille', 'cCreneaux'];
 const MC_PAGE = (window.location.pathname.split('/').pop() || '').replace(/\.html$/, '') || 'index';
 const mcLire = (k) => { try { return JSON.parse(window.sessionStorage.getItem(k)) || null; } catch (e) { return null; } };
@@ -365,9 +365,9 @@ class Component extends DCLogic {
       order: (() => { const a = Array.from({ length: 20 }, (_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; })(),
       formule: (() => { try { const h = (window.location.hash || '').slice(1); return ['basic', 'full', 'ultimate'].indexOf(h) >= 0 ? h : 'full'; } catch (e) { return 'full'; } })(),
       story: 0, duree: 'semaine', collab: -1, ville: '', faq: -1,
-      giftF: 'ultimate', giftTo: '', giftMsg: '',
+      giftF: '', giftManque: false, giftTo: '', giftMsg: '',
       kind: 'full', lieu: 'place', pers: 1, opts: { jolt: false, pad: false, ventouses: false },
-      locItem: 'total', locDuree: 'semaine', remise: 'place', sent: false,
+      locItem: 'total', locDuree: 'semaine', remise: 'place', avecSeance: false, sent: false,
       chosen: false, cPrenom: '', cTel: '', cVille: '', cCreneaux: ''
     };
     Object.assign(this.state, mcChoixGardes(this.state));
@@ -414,12 +414,12 @@ class Component extends DCLogic {
       weekend: { label: 'Week-end', sub: 'Du vendredi au lundi', per: 'Vendredi → lundi' }
     };
     const PACKS = [
-      { k: 'detente', tag: 'Tête, nuque, dos', name: 'Pack Détente', text: 'Pour couper le soir, après les écrans, le volant ou une journée chargée.', items: ['Masque chauffant massant', 'Masseur de nuque', 'Pistolet de massage chaud et froid Renpho'], img: '', p: { semaine: 40, weekend: 40 }, caution: 100 },
-      { k: 'jambes', tag: 'Jambes lourdes, sport', name: 'Pack Jambes légères', text: 'Avant un match, après une longue journée debout ou un week-end de compétition.', items: ['Bottes de compression Jolt', 'Pad froid', 'Masque chauffant massant'], img: P.jolt, p: { semaine: 50, weekend: 50 }, caution: 150 },
-      { k: 'total', tag: 'Tout le matériel', name: 'Pack Total', text: 'Les deux packs réunis : la récupération complète, de la tête aux pieds.', items: ['Bottes de compression Jolt et pad froid', 'Pistolet de massage Renpho', 'Masseur de nuque', 'Les deux masques chauffants'], img: '', p: { semaine: 75, weekend: 75 }, unit: 90, caution: 250, star: true }
+      { k: 'detente', tag: 'Tête, nuque, dos', name: 'Pack Détente', text: 'Pour couper le soir, après les écrans, le volant ou une journée chargée.', items: ['Masque au choix : blanc (chaud et froid) ou noir (massage et chaleur)', 'Masseur de nuque', 'Pistolet de massage chaud et froid Renpho'], img: '', p: { semaine: 40, weekend: 40 }, caution: 100 },
+      { k: 'jambes', tag: 'Jambes lourdes, sport', name: 'Pack Jambes légères', text: 'Avant un match, après une longue journée debout ou un week-end de compétition.', items: ['Bottes de compression Jolt', 'Pad froid', 'Masque au choix : blanc (chaud et froid) ou noir (massage et chaleur)'], img: P.jolt, p: { semaine: 50, weekend: 50 }, caution: 150 },
+      { k: 'total', tag: 'Tout le matériel', name: 'Pack Total', text: 'Les deux packs réunis : la récupération complète, de la tête aux pieds.', items: ['Bottes de compression Jolt et pad froid', 'Pistolet de massage Renpho', 'Masseur de nuque', 'Les deux masques : blanc (chaud et froid) et noir (massage et chaleur)'], img: '', p: { semaine: 75, weekend: 75 }, unit: 90, caution: 250, star: true }
     ];
     const packBy = (k) => PACKS.find((x) => x.k === k) || PACKS[2];
-    const lieuData = [{ k: 'place', name: 'Sur place', fee: 0 }, { k: 'd15', name: 'Chez moi ≤ 15 km', fee: 5 }, { k: 'd25', name: 'Chez moi 15-25 km', fee: 10 }];
+    const lieuData = [{ k: 'place', name: 'Sur place', fee: 0 }, { k: 'd15', name: 'Chez moi ≤ 15 km', fee: 5 }, { k: 'd25', name: 'Chez moi 15-25 km', fee: 10 }, { k: 'loin', name: 'Plus de 25 km (sur demande)', fee: 0, surDemande: true }];
 
     // ---------- Menu ----------
     const groupsData = [
@@ -604,8 +604,10 @@ class Component extends DCLogic {
 
     // ---------- Offrir ----------
     const giftData = [{ k: 'basic', name: 'Basic', price: '35 €' }, { k: 'full', name: 'Full', price: '45 €' }, { k: 'ultimate', name: 'Ultimate', price: '55 €' }];
-    const gSel = giftData.find((g) => g.k === s.giftF) || giftData[2];
-    const giftOpts = giftData.map((g) => ({ ...g, on: s.giftF === g.k, off: s.giftF !== g.k, pick: () => this.setState({ giftF: g.k, kind: 'cadeau', chosen: true }) }));
+    /* la page Offrir présente Ultimate ; ailleurs, rien n’est choisi tant que le client n’a pas cliqué */
+    const gChoisi = giftData.find((g) => g.k === (s.giftF || (MC_PAGE === 'offrir' ? 'ultimate' : ''))) || null;
+    const gSel = gChoisi || giftData[2];
+    const giftOpts = giftData.map((g) => ({ ...g, on: !!gChoisi && gChoisi.k === g.k, off: !gChoisi || gChoisi.k !== g.k, pick: () => this.setState({ giftF: g.k, giftManque: false, kind: 'cadeau', chosen: true }) }));
 
     // ---------- FAQ ----------
     const faqData = [
@@ -631,24 +633,26 @@ class Component extends DCLogic {
     const formDurees = ['semaine', 'weekend'].map((k) => ({ label: DUREES[k].label, sub: DUREES[k].sub, on: effDuree === k, off: effDuree !== k, pick: () => this.setState({ locDuree: k, duree: k, chosen: true }) }));
     const livFee = vSel.km === 0 ? 0 : vSel.km <= 15 ? 5 : 10;
     const remiseData = [{ k: 'place', name: 'Je récupère à Noyelles-Godault', fee: 0 }, { k: 'l15', name: 'Livraison ≤ 15 km (+5 €)', fee: 5 }, { k: 'l25', name: 'Livraison 15-25 km (+10 €)', fee: 10 }];
-    const remises = remiseData.map((o) => ({ ...o, on: s.remise === o.k, off: s.remise !== o.k, pick: () => this.setState({ remise: o.k, chosen: true }) }));
+    const livOfferte = !!s.avecSeance;
+    const remiseNom = (o) => (livOfferte && o.fee ? o.name.replace(/\(\+\d+ €\)/, '(offerte)') : o.name);
+    const remises = remiseData.map((o) => ({ ...o, name: remiseNom(o), on: s.remise === o.k, off: s.remise !== o.k, pick: () => this.setState({ remise: o.k, chosen: true }) }));
 
     let totalLabel = '', detail = '';
     if (isSeance) {
       const p = SEANCES[s.kind].p[s.pers === 2 ? 1 : 0];
       const optSum = OPTS.reduce((t, o) => t + (s.opts[o.k] ? o.price : 0), 0) * s.pers;
-      const fee = lieuData.find((l) => l.k === s.lieu).fee;
-      totalLabel = (p * s.pers + optSum + fee) + ' €';
-      detail = SEANCES[s.kind].name + ' ' + p + ' € × ' + s.pers + (optSum ? ' + options ' + optSum + ' €' : '') + (fee ? ' + déplacement ' + fee + ' €' : '');
+      const l = lieuData.find((x) => x.k === s.lieu) || lieuData[0], fee = l.fee;
+      totalLabel = (p * s.pers + optSum + fee) + ' €' + (l.surDemande ? ' + trajet' : '');
+      detail = SEANCES[s.kind].name + ' ' + p + ' € × ' + s.pers + (optSum ? ' + options ' + optSum + ' €' : '') + (fee ? ' + déplacement ' + fee + ' €' : '') + (l.surDemande ? ' + déplacement sur demande' : '');
     } else if (s.kind === 'location') {
       const item = packBy(s.locItem);
       const price = item.p[effDuree];
-      const fee = (remiseData.find((r) => r.k === s.remise) || remiseData[0]).fee;
+      const r = remiseData.find((x) => x.k === s.remise) || remiseData[0], fee = livOfferte ? 0 : r.fee;
       totalLabel = (price + fee) + ' €';
-      detail = item.name + ' · ' + DUREES[effDuree].label.toLowerCase() + (fee ? ' + livraison ' + fee + ' €' : '') + ' · caution ' + item.caution + ' € (empreinte bancaire)';
+      detail = item.name + ' · ' + DUREES[effDuree].label.toLowerCase() + (fee ? ' + livraison ' + fee + ' €' : r.fee ? ' + livraison offerte' : '') + ' · caution ' + item.caution + ' € (empreinte bancaire)';
     } else {
-      totalLabel = gSel.price;
-      detail = 'Carte cadeau ' + gSel.name + ' · valable 6 mois';
+      totalLabel = gChoisi ? gChoisi.price : '35 à 55 €';
+      detail = (gChoisi ? 'Carte cadeau ' + gChoisi.name : 'Choisissez la formule') + ' · valable 6 mois';
     }
 
     /* lignes qui décrivent exactement les choix affichés */
@@ -663,9 +667,9 @@ class Component extends DCLogic {
       }
       if (s.kind === 'location') {
         const item = packBy(s.locItem), r = remiseData.find((x) => x.k === s.remise) || remiseData[0];
-        return ['Location : ' + item.name + ' · ' + DUREES[effDuree].label.toLowerCase(), 'Remise : ' + r.name, 'Caution : ' + item.caution + ' € (empreinte bancaire)'];
+        return ['Location : ' + item.name + ' · ' + DUREES[effDuree].label.toLowerCase(), 'Remise : ' + remiseNom(r), ...(livOfferte ? ['Séance prévue : oui'] : []), 'Caution : ' + item.caution + ' € (empreinte bancaire)'];
       }
-      return ['Carte cadeau ' + gSel.name + ' · valable 6 mois']
+      return [(gChoisi ? 'Carte cadeau ' + gChoisi.name : 'Carte cadeau (formule à préciser)') + ' · valable 6 mois']
         .concat(s.giftTo.trim() ? ['Pour : ' + s.giftTo.trim()] : [])
         .concat(s.giftMsg.trim() ? ['Message : « ' + s.giftMsg.trim() + ' »'] : []);
     };
@@ -686,7 +690,7 @@ class Component extends DCLogic {
     const suivrePage = (libelle) => {
       const c = this.state, seance = !!SEANCES[c.kind];
       if (MC_PAGE === 'location') return c.kind === 'location' ? {} : { kind: 'location', locDuree: c.duree, chosen: false };
-      if (MC_PAGE === 'offrir') return c.kind === 'cadeau' ? {} : { kind: 'cadeau', chosen: true };
+      if (MC_PAGE === 'offrir') return { kind: 'cadeau', chosen: true, giftF: gSel.k };
       if (!seance && (MC_PAGE === 'seances' || /séance/i.test(libelle))) return { kind: c.formule, chosen: MC_PAGE === 'seances' };
       return {};
     };
@@ -733,12 +737,13 @@ class Component extends DCLogic {
       villeFound: !!vFound, villeName: vFound ? vFound.name : '', villeUnknown: !vFound && !!norm(s.ville),
       villeKm: !vFound ? '—' : vSel.km === 0 ? 'Sur place' : '≈ ' + vSel.km + ' km',
       villeFee: !vFound && !norm(s.ville) ? '—' : vSel.km === 0 ? '0 €' : vSel.km <= 15 ? '+5 €' : vSel.km <= 25 ? '+10 €' : 'Sur demande',
-      villeBook: () => this.setState({ lieu: vSel.km === 0 ? 'place' : vSel.km <= 15 ? 'd15' : 'd25' }),
+      villeBook: () => { if (!norm(s.ville)) return; this.setState({ lieu: vSel.km === 0 ? 'place' : vSel.km <= 15 ? 'd15' : vSel.km <= 25 ? 'd25' : 'loin', chosen: true }); },
       places,
       giftOpts, giftName: gSel.name, giftPrice: gSel.price, giftTo: s.giftTo, giftMsg: s.giftMsg,
       giftToLabel: s.giftTo || 'la personne de votre choix', giftMsgLabel: s.giftMsg || 'Votre message ici',
       setGiftTo: (e) => this.setState({ giftTo: e.target.value, kind: 'cadeau', chosen: true }), setGiftMsg: (e) => this.setState({ giftMsg: e.target.value, kind: 'cadeau', chosen: true }),
-      bookGift: () => this.setState({ kind: 'cadeau', chosen: true }),
+      bookGift: () => this.setState({ kind: 'cadeau', chosen: true, giftF: gSel.k }),
+      giftManque: !!s.giftManque && !gChoisi,
       stamps: [0, 1, 2, 3, 4, 5].map((i) => ({ full: i < 3, empty: i >= 3 && i < 5, gift: i === 5 })),
       engagements: [
         { title: 'Ventouses sèches', text: 'Aucune incision, aucune saignée.' },
@@ -755,10 +760,12 @@ class Component extends DCLogic {
       ],
       formKinds, isSeance, isLoc: s.kind === 'location', isGift: s.kind === 'cadeau',
       lieux, personnes, optChecks,
+      avecSeance: !!s.avecSeance, toggleSeance: () => this.setState({ avecSeance: !this.state.avecSeance, chosen: true }),
       locItem: s.locItem, setLocItem: (e) => this.setState({ locItem: e.target.value }), locChoices, formDurees, remises,
       totalLabel, detail,
       sent: s.sent, notSent: !s.sent,
       submit: (e) => { if (e && e.preventDefault) e.preventDefault();
+        if (s.kind === 'cadeau' && !gChoisi) { this.setState({ giftManque: true }); return; }
         const f = e && e.target && e.target.elements ? e.target.elements : {}; const url = 'https://wa.me/33761831586?text=' + encodeURIComponent(formMsg(f));
         let w = null; try { w = window.open(url, '_blank'); if (w) w.opener = null; } catch (err) {}
         if (!w) window.location.href = url;
