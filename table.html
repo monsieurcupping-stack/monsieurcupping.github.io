@@ -47,6 +47,12 @@ body.embed .stage{height:100vh;height:100dvh;min-height:0;max-height:none}
 body.embed .sheet{z-index:2}
 @media(min-width:1000px){body.embed .stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#161412 0,transparent 9%,transparent 91%,#161412 100%)}}
 </style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="script" href="masseur-data.js">
+<link rel="preload" as="script" href="pistolet-data.js">
+<link rel="preload" as="script" href="masque-blanc-data.js">
+<link rel="preload" as="script" href="masque-noir-data.js">
+<link rel="preload" as="script" href="bottes-data.js">
 </head>
 <body>
 <header>
@@ -79,6 +85,10 @@ window.addEventListener('error',function(){if(!window.__ok){var h=document.getEl
 <script>
 {
 const T=THREE,stage=document.getElementById('stage');
+// rendu à la demande : on ne redessine que quand quelque chose change
+let raf=0,besoin=0,vu=true,last=performance.now(),boucle=null;
+const wake=(n=1)=>{besoin=Math.max(besoin,n);if(!raf&&vu&&boucle){last=performance.now();raf=requestAnimationFrame(boucle)}};
+const ombre=()=>{if(typeof R!=='undefined')R.shadowMap.needsUpdate=true};
 // ---- contenu : d'après les commandes visibles sur chaque appareil, sans promesse de soin ----
 const ITEMS={
  pistolet:{name:'Pistolet de massage',intro:'Après l’effort, relâchez-vous zone par zone.',tag:'Dans les packs Détente et L’Intégral',packs:['detente','total'],
@@ -92,9 +102,9 @@ const ITEMS={
  masqueNoir:{name:'Masque yeux noir',intro:'Fermez les yeux, les écrans attendront.',tag:'Les deux masques, dans chaque pack',packs:['detente','jambes','total'],
   list:['<b>Massage</b> : le contour des yeux se détend','<b>Chaleur douce</b> : une sensation de calme','<b>Coussinets souples</b> : confort, sangle réglable','<b>Commandes</b> sur le côté, faciles']}
 };
-const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+const R=new T.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
 R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
-R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;stage.prepend(R.domElement);
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;stage.prepend(R.domElement);
 const scene=new T.Scene();scene.background=new T.Color(0x0b0a08);scene.fog=new T.Fog(0x0b0a08,4.5,10);
 const cam=new T.PerspectiveCamera(32,1,.1,60);
 
@@ -218,7 +228,7 @@ new T.TextureLoader().load('logo-complet.png',t=>{const img=t.image,iw=img.width
  const pad=260,halo=flat(iw*2,ih*2,pad,(g,c)=>{const off=c.width+100;[[190,.55],[80,.5],[26,.55]].forEach(([b,a])=>{g.shadowColor='rgba(255,190,110,'+a+')';g.shadowBlur=b;g.shadowOffsetX=off;g.drawImage(white,pad-off,pad);g.drawImage(white,pad-off,pad)})});
  halo.encoding=T.sRGBEncoding;
  const hw=LOGO_W*(iw*2+2*pad)/(iw*2),hh=hw*(ih*2+2*pad)/(iw*2+2*pad);
- const h=new T.Mesh(new T.PlaneGeometry(hw,hh),new T.MeshBasicMaterial({map:halo,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.85,fog:false,toneMapped:false}));h.position.set(0,LOGO_Y,-2.195);scene.add(h)});
+ const h=new T.Mesh(new T.PlaneGeometry(hw,hh),new T.MeshBasicMaterial({map:halo,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.85,fog:false,toneMapped:false}));h.position.set(0,LOGO_Y,-2.195);scene.add(h);ombre();wake(2)});
 
 // objets : modèles 3D réels, chacun sur son socle
 const pick=[],items={};
@@ -247,7 +257,7 @@ function placeGLB(key,model,size,rotY,restE,standE,zoom){matiere(key,model);
 }
 function loadGLB(data,cb,fin){
  const rate=e=>{window.__err=String(e);rates++;fin()};
- const parse=ab=>new T.GLTFLoader().parse(ab,'',g=>{const m=g.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material.envMapIntensity=1.1}});cb(m);layout();setPack(pack);arrives++;fin()},rate);
+ const parse=ab=>new T.GLTFLoader().parse(ab,'',g=>{const m=g.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material.envMapIntensity=1.1}});cb(m);layout();setPack(pack);arrives++;ombre();wake(2);fin()},rate);
  const slow=()=>{const raw=atob(data),buf=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);return buf.buffer};
  try{fetch('data:application/octet-stream;base64,'+data).then(r=>r.arrayBuffer()).then(parse,()=>{try{parse(slow())}catch(e){rate(e)}})}catch(e){try{parse(slow())}catch(e2){rate(e2)}}
 }
@@ -255,7 +265,7 @@ const HP=Math.PI/2;
 // tailles réelles (estimations à confirmer) : pistolet ≈ 19 cm, masseur ≈ 40 cm, masques ≈ 22 cm de large, bottes affichées un peu réduites
 // place chaque chose selon la forme de l'écran
 let cur='w';
-function layout(){const L=LAY[cur];tables.w.visible=cur==='w';tables.p.visible=cur==='p';vg.position.x=L.vase[0];vg.position.z=L.vase[1];
+function layout(){const L=LAY[cur];ombre();wake(2);tables.w.visible=cur==='w';tables.p.visible=cur==='p';vg.position.x=L.vase[0];vg.position.z=L.vase[1];
  for(const k of Object.keys(H)){const[x,z]=L.pos[k],y=TY+H[k];stands[k].position.set(x,TY,z);if(k==='bottes')stands[k].rotation.y=L.sRot;
   const b=beams[k];b.l.position.set(x,y+1.75,z+.28);b.l.target.position.set(x,y,z);b.c.position.set(x,y+.95,z+.1);
   const g=items[k];if(g){g.userData.rest.set(x,y,z);g.userData.restRot=k==='bottes'?L.bRot:g.userData.rot0}}}
@@ -268,31 +278,31 @@ const MODELES={
  masqueBlanc:{f:'masque-blanc',g:'MASQUE_BLANC_GLB',mo:2.5,pose:m=>placeGLB('masqueBlanc',m,.22*K,-.32,[0,0,0],[.12,0,0],1.6)},
  masqueNoir:{f:'masque-noir',g:'MASQUE_NOIR_GLB',mo:2.5,pose:m=>placeGLB('masqueNoir',m,.22*K*1.002/.78,-.5,[0,0,0],[.12,0,0],1.6)},
  bottes:{f:'bottes',g:'BOTTES_GLB',mo:1.2,pose:m=>placeGLB('bottes',m,BS,0,[0,Math.PI,0],[.85,Math.PI,0],.73)}};
-const aVenir=Object.keys(MODELES);let arrives=0,rates=0;
-function suivant(){const h=document.getElementById('hint');
- if(!aVenir.length){if(window.parent!==window)window.parent.postMessage({type:'mc-complet'},'*');h.textContent=rates?'Une partie du matériel n’a pas pu s’afficher':'Touchez un objet pour le découvrir';return}
- // d'abord les objets du pack choisi, les plus légers en premier
- aVenir.sort((a,b)=>(ITEMS[b].packs.includes(pack)-ITEMS[a].packs.includes(pack))||MODELES[a].mo-MODELES[b].mo);
- const d=MODELES[aVenir.shift()];
- h.textContent='Le matériel arrive… '+arrives+' sur 5';
- const s=document.createElement('script');s.src=d.f+'-data.js';
- s.onload=()=>{const data=window[d.g];window[d.g]=null;s.remove();setTimeout(()=>loadGLB(data,d.pose,suivant),40)};
- s.onerror=()=>{s.remove();rates++;suivant()};
- document.head.appendChild(s)}
-setTimeout(suivant,60);
+let arrives=0,rates=0;const file=[];let occupe=false,lances=false;
+const hintN=()=>{const h=document.getElementById('hint');if(arrives+rates<5){h.textContent='Le matériel arrive… '+arrives+' sur 5';return}
+ if(window.parent!==window)window.parent.postMessage({type:'mc-complet'},'*');h.textContent=rates?'Une partie du matériel n’a pas pu s’afficher':'Touchez un objet pour le découvrir'};
+// un seul modèle analysé à la fois, d'abord ceux du pack choisi : la page reste fluide
+function pompe(){if(occupe||!file.length)return;file.sort((a,b)=>(ITEMS[b.k].packs.includes(pack)-ITEMS[a.k].packs.includes(pack))||MODELES[a.k].mo-MODELES[b.k].mo);
+ const d=file.shift();occupe=true;setTimeout(()=>loadGLB(d.data,MODELES[d.k].pose,()=>{occupe=false;hintN();pompe()}),16)}
+// tous les fichiers sont téléchargés en même temps (et non plus l'un après l'autre)
+function charger(){if(lances)return;lances=true;hintN();
+ for(const k of Object.keys(MODELES)){const d=MODELES[k],s=document.createElement('script');s.src=d.f+'-data.js';s.async=true;
+  s.onload=()=>{const data=window[d.g];window[d.g]=null;s.remove();file.push({k,data});pompe()};
+  s.onerror=()=>{s.remove();rates++;hintN()};document.head.appendChild(s)}}
+setTimeout(charger,0);
 
 // pack sélectionné : tout reste sur la table, les objets hors pack deviennent transparents
 let pack='detente';
 const setPack=p=>{if(window.parent!==window&&p!==pack)window.parent.postMessage({type:'mc-pack',pack:p},'*');pack=p;document.querySelectorAll('.packs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
  Object.values(items).forEach(g=>{const on=ITEMS[g.userData.key].packs.includes(p);g.traverse(o=>{if(o.isMesh&&o.userData.model){const m=o.material;m.transparent=false;m.opacity=1;const c=MATS[g.userData.key]||{r:.6,m:0,cc:0};m.color.setScalar(on?1:.1);m.envMapIntensity=on?1.2:.05;m.roughness=on?c.r:1;m.metalness=on?c.m:0;if('clearcoat' in m)m.clearcoat=on?c.cc:0;m.needsUpdate=true;o.castShadow=true}})});
- if(active&&!ITEMS[active].packs.includes(p))release()};
+ if(active&&!ITEMS[active].packs.includes(p))release();wake(2)};
 document.querySelectorAll('.packs button').forEach(b=>b.addEventListener('click',()=>setPack(b.dataset.p)));
 
 // toucher un objet : il se lève, vient vers nous et tourne
 let active=null;const sheet=document.getElementById('sheet'),hint=document.getElementById('hint');
 const showSheet=k=>{const d=ITEMS[k];document.getElementById('sName').textContent=d.name;document.getElementById('sIntro').textContent=d.intro;document.getElementById('sTag').textContent=d.tag;document.getElementById('sList').hidden=!d.list.length;document.getElementById('sList').innerHTML=d.list.map(x=>'<li>'+x+'</li>').join('');sheet.classList.add('on')};
-const take=k=>{if(!items[k]||!ITEMS[k].packs.includes(pack))return;active=k;showSheet(k);hint.style.opacity=0};
-const release=()=>{active=null;sheet.classList.remove('on')};
+const take=k=>{if(!items[k]||!ITEMS[k].packs.includes(pack))return;active=k;showSheet(k);hint.style.opacity=0;wake()};
+const release=()=>{active=null;sheet.classList.remove('on');wake()};
 document.getElementById('back').addEventListener('click',release);
 window.__take=take;window.__release=release;
 const ray=new T.Raycaster(),ptr=new T.Vector2();let downAt=null;
@@ -302,27 +312,26 @@ stage.addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt.x
  ray.setFromCamera(ptr,cam);const hit=ray.intersectObjects(pick.filter(o=>ITEMS[o.userData.key].packs.includes(pack)),false)[0];
  if(hit){const k=hit.object.userData.key;active===k?release():take(k)}else if(active&&!e.target.closest('.sheet'))release()});
 // léger mouvement de caméra avec la souris / le doigt
-let px=0,tpx=0;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();tpx=((e.clientX-r.left)/r.width-.5)});
+let px=0,tpx=0;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();tpx=((e.clientX-r.left)/r.width-.5);wake()});
 
-const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();ombre();wake(2)};
 new ResizeObserver(size).observe(stage);size();
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let last=performance.now();
-const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const loop=now=>{raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;let bouge=Math.abs(tpx-px)>.0004;
  px+=(tpx-px)*Math.min(1,dt*3);
  const wide=stage.clientWidth>=1000,tn=Math.tan(32*Math.PI/360)*cam.aspect,portrait=cam.aspect<1,want=portrait?'p':'w';
  if(want!==cur){cur=want;layout()}
  const L=LAY[cur];
  let fe=0;for(const g of Object.values(items))fe=Math.max(fe,ease(g.userData.t));
  const dist=Math.max(portrait?5.2:4.35,L.tw*(portrait?.47:.60)/tn),TH=L.th*Math.PI/180;
- const sway=Math.sin(now/4200)*.06*(1-fe);
- const bt=new T.Vector3(px*.1,TY+(portrait?.14:.36),L.at),bp=new T.Vector3(px*.55+sway,bt.y+dist*Math.sin(TH),bt.z+dist*Math.cos(TH));
+ const bt=new T.Vector3(px*.1,TY+(portrait?.14:.36),L.at),bp=new T.Vector3(px*.55,bt.y+dist*Math.sin(TH),bt.z+dist*Math.cos(TH));
  scene.fog.near=dist+.9;scene.fog.far=dist+7;cam.fov=32;
  if(!wide&&fe>0){const fp=new T.Vector3(0,TY+.98,3.25),ft=new T.Vector3(0,TY+.66,-.15);bp.lerp(fp,fe);bt.lerp(ft,fe)}
  cam.position.copy(bp);cam.lookAt(bt);
  const W2=stage.clientWidth,H2=stage.clientHeight;if(!wide&&fe>0)cam.setViewOffset(W2,H2,0,H2*.25*fe,W2,H2);else cam.clearViewOffset();
  let held=null;
  for(const g of Object.values(items)){const u=g.userData,on=active===u.key;
-  u.t+=Math.sign((on?1:0)-u.t)*Math.min(Math.abs((on?1:0)-u.t),dt*1.4);const e=ease(u.t);
+  const t0=u.t;u.t+=Math.sign((on?1:0)-u.t)*Math.min(Math.abs((on?1:0)-u.t),dt*1.4);const e=ease(u.t);if(on||u.t!==t0){bouge=true;R.shadowMap.needsUpdate=true}
   // l'objet pris en main est centré dans la zone visible
   const lift=wide?new T.Vector3(-.28,TY+.56-u.pivot.standH*u.zoom,.3):new T.Vector3(0,TY+.72-u.pivot.standH*u.zoom,.2);
   g.position.lerpVectors(u.rest,lift,e);g.position.y+=Math.sin(Math.PI*e)*.12;
@@ -330,11 +339,14 @@ const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
   let sp=(u.spin||0)%(Math.PI*2);if(sp>Math.PI)sp-=Math.PI*2;g.rotation.y=u.restRot*(1-e)+(on?u.spin||0:sp)*e;
   const pv=u.pivot;pv.o.quaternion.copy(pv.qr).slerp(pv.qs,e);pv.o.position.y=pv.lyingH+(pv.standH-pv.lyingH)*e;
   if(e>0&&(!held||e>held.e))held={g,e,h:pv.standH*u.zoom}}
- for(const[k,b]of Object.entries(beams)){const goal=ITEMS[k].packs.includes(pack)?1:0;b.v+=(goal-b.v)*Math.min(1,dt*4);
+ for(const[k,b]of Object.entries(beams)){const goal=ITEMS[k].packs.includes(pack)?1:0;if(Math.abs(goal-b.v)>.002)bouge=true;b.v+=(goal-b.v)*Math.min(1,dt*4);
   const k2=b.v*(1-.75*fe),bo=k==='bottes';b.l.intensity=.15+(bo?1.35:1.6)*k2;b.c.material.uniforms.o.value=(bo?.05:.07)*k2;b.c.visible=k2>.02}
  hero.intensity=held?2.4*held.e:0;if(held){hero.position.set(held.g.position.x+.5,held.g.position.y+1.4,held.g.position.z+1.1);hero.target.position.set(held.g.position.x,held.g.position.y+held.h,held.g.position.z)}
- R.render(scene,cam);requestAnimationFrame(loop)};
-requestAnimationFrame(loop);
+ R.render(scene,cam);if(besoin>0)besoin--;if((bouge||besoin>0)&&vu&&!raf)raf=requestAnimationFrame(loop)};
+boucle=loop;wake(3);
+// la table ne se calcule plus quand elle est hors de l'écran ou que l'onglet est caché
+new IntersectionObserver(es=>{vu=es[es.length-1].isIntersecting&&!document.hidden;if(vu)wake(2);else if(raf){cancelAnimationFrame(raf);raf=0}}).observe(stage);
+document.addEventListener('visibilitychange',()=>{vu=!document.hidden;if(vu)wake(2)});
 window.__ok=true;
 // la page Location choisit le pack
 let recu=null;window.addEventListener('message',e=>{const m=e.data;if(e.source!==window.parent||!m||m.type!=='mc-vitrine'||!['detente','jambes','total'].includes(m.pack))return;if(m.pack!==recu){recu=m.pack;if(m.pack!==pack){pack=m.pack;setPack(m.pack)}}});
