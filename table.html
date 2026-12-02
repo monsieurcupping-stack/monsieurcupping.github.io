@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monsieur Cupping — Matériel en 3D, table de présentation (maquette 4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE : haut de gamme, sobre, chaleureux sans couleur ; noir et blanc.
+   IDEA : une table de présentation dans un intérieur calme, comme dans une boutique de créateur.
+   PICTURE : la pièce en 3D (mur clair, table noire, linge, vase), le matériel posé dessus ; on touche, l'objet se lève et tourne.
+   COLOUR and TYPE : blanc cassé, gris, noir ; Cormorant Garamond + Jost.
+   LAYOUT : titre et choix du pack en haut, scène plein cadre, fiche de l'objet en surimpression à droite. */
+:root{--ink:#ECE5D9;--mute:rgba(236,229,217,.55);--line:rgba(236,229,217,.16);--paper:#0A0908}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 90% at 50% 40%,#1A1713 0,#0A0908 70%) fixed;color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:auto;padding:clamp(24px,4vw,44px) max(5vw,18px) 10px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--mute)}
+h1{font:300 clamp(40px,6vw,64px)/1.02 Cormorant,serif;margin:.15em 0 0}
+h1 em{font-style:italic}
+.packs{display:flex;gap:6px;flex-wrap:wrap}
+.packs button{font:400 15px Jost,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.packs button[aria-pressed=true]{background:var(--ink);color:#14110D;border-color:var(--ink)}
+.packs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.stage{position:relative;height:min(76vh,720px);min-height:440px;max-width:1400px;margin:auto;touch-action:pan-y}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(transparent 0,#000 7%,#000 95%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 7%,#000 95%,transparent 100%)}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(10,9,8,.6);padding:6px 14px;border-radius:999px;color:var(--mute);font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.sheet{position:absolute;overflow:hidden;right:max(3vw,14px);top:50%;transform:translate(24px,-50%);width:min(360px,86vw);background:rgba(16,14,12,.84);backdrop-filter:blur(8px);border:1px solid var(--line);padding:26px 26px 22px;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+.sheet.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.sheet h2{font:300 32px/1.05 Cormorant,serif;margin:0 0 4px}
+.sheet .intro{font:300 italic 20px/1.35 Cormorant,serif;margin:6px 0 10px}.sheet .tag{color:var(--mute);font-size:13px;margin:0 0 12px}
+.sheet ul{margin:0 0 16px;padding:0;list-style:none}
+.sheet li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.sheet li b{font-weight:500}
+.sheet .row{display:flex;justify-content:flex-end;align-items:center}
+.sheet button{font:400 15px Jost,sans-serif;background:var(--ink);color:#14110D;border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer}
+.sheet small{color:var(--mute);font-size:12px}
+.hint{bottom:2px!important}
+@media(max-width:999px){.sheet{left:50%;right:auto;top:auto;bottom:8px;transform:translate(-50%,24px);width:min(560px,95%);overflow:hidden;padding:14px 16px 10px}.sheet.on{transform:translate(-50%,0)}.sheet h2{font-size:23px;padding-right:110px;min-height:40px;display:flex;align-items:center}.sheet .intro{font-size:16px;margin:2px 0 6px}.sheet .tag{display:none}.sheet li{padding:5px 0;font-size:13.5px;line-height:1.3}.sheet ul{margin:0}.sheet .row{position:absolute;top:12px;right:14px}.stage{height:calc(100vh - 190px);height:calc(100svh - 190px);min-height:540px;max-height:760px}header{padding-top:16px;gap:10px}h1{font-size:34px}.packs button{padding:8px 14px}}
+.stage .fond{display:none}
+body.embed{background:#161412;overflow:hidden}
+body.embed header{display:none}
+body.embed .stage{height:100vh;height:100dvh;min-height:0;max-height:none}
+body.embed .sheet{z-index:2}
+@media(min-width:1000px){body.embed .stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#161412 0,transparent 9%,transparent 91%,#161412 100%)}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">Location · Monsieur Cupping</div>
+    <h1>Le matériel, <em>chez vous</em></h1>
+  </div>
+  <div class="packs" role="group" aria-label="Choisir un pack">
+    <button type="button" data-p="detente" aria-pressed="true">Détente</button>
+    <button type="button" data-p="jambes" aria-pressed="false">Jambes légères</button>
+    <button type="button" data-p="total" aria-pressed="false">L’Intégral</button>
+  </div>
+</header>
+
+<div class="stage" id="stage">
+  <div class="hint" id="hint">Préparation de la table…</div>
+  <aside class="sheet" id="sheet" aria-live="polite">
+    <h2 id="sName"></h2>
+    <p class="intro" id="sIntro"></p>
+    <p class="tag" id="sTag"></p>
+    <ul id="sList"></ul>
+    <div class="row"><button type="button" id="back">Reposer</button></div>
+  </aside>
+</div>
+
+<script>if(window.parent!==window)document.body.classList.add('embed');
+window.addEventListener('error',function(){if(!window.__ok){var h=document.getElementById('hint');h.textContent='La 3D ne s’affiche pas ici : voyez les packs juste en dessous';h.style.whiteSpace='normal';h.style.opacity=1}},true);</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const T=THREE,stage=document.getElementById('stage');
+// ---- contenu : d'après les commandes visibles sur chaque appareil, sans promesse de soin ----
+const ITEMS={
+ pistolet:{name:'Pistolet de massage',intro:'Après l’effort, relâchez-vous zone par zone.',tag:'Dans les packs Détente et L’Intégral',packs:['detente','total'],
+  list:['<b>Percussions</b> : les muscles se relâchent','<b>Chaleur</b> : détend et réconforte','<b>Froid</b> : la fraîcheur après le sport','<b>Embouts</b> : dos, épaules, jambes']},
+ masseur:{name:'Masseur nuque',intro:'Fin de journée : lâchez les épaules.',tag:'Dans les packs Détente et L’Intégral',packs:['detente','total'],
+  list:['<b>Pétrissage rotatif</b> : nuque et épaules détendues','<b>Chaleur</b> : une sensation enveloppante, apaisante','<b>À votre goût</b> : intensité et sens réglables']},
+ bottes:{name:'Bottes de compression',intro:'Allongez-vous, vos jambes passent en premier.',tag:'Dans les packs Jambes légères et L’Intégral',packs:['jambes','total'],
+  list:['<b>Compression par air</b> : un massage enveloppant','<b>Du pied vers la cuisse</b> : une pression qui monte','<b>Après le sport ou une longue journée</b> : détente','<b>Taille M</b>','<b>Pad froid</b> inclus avec les bottes']},
+ masqueBlanc:{name:'Masque yeux blanc',intro:'Coupez la lumière et soufflez.',tag:'Les deux masques, dans chaque pack',packs:['detente','jambes','total'],
+  list:['<b>Chaud</b> : un cocon apaisant pour le regard','<b>Froid</b> : un coup de frais autour des yeux','<b>Plaques métal</b> au contact des yeux','<b>Sans fil</b> : au canapé comme au lit']},
+ masqueNoir:{name:'Masque yeux noir',intro:'Fermez les yeux, les écrans attendront.',tag:'Les deux masques, dans chaque pack',packs:['detente','jambes','total'],
+  list:['<b>Massage</b> : le contour des yeux se détend','<b>Chaleur douce</b> : une sensation de calme','<b>Coussinets souples</b> : confort, sangle réglable','<b>Commandes</b> sur le côté, faciles']}
+};
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;stage.prepend(R.domElement);
+const scene=new T.Scene();scene.background=new T.Color(0x0b0a08);scene.fog=new T.Fog(0x0b0a08,4.5,10);
+const cam=new T.PerspectiveCamera(32,1,.1,60);
+
+// environnement de reflets : pièce claire, grande fenêtre à gauche
+const env=new T.Scene();env.add(new T.Mesh(new T.BoxGeometry(20,20,20),new T.MeshBasicMaterial({color:0x0a0908,side:T.BackSide})));
+const win=new T.Mesh(new T.PlaneGeometry(5,3),new T.MeshBasicMaterial({color:new T.Color(2.6,2.0,1.4),side:T.DoubleSide}));win.position.set(0,9,1);win.lookAt(0,0,0);env.add(win);
+const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(env,.04).texture;
+
+scene.add(new T.HemisphereLight(0xffe4c4,0x0a0806,.1));
+// lumière d'ensemble au-dessus de la table (la seule qui projette des ombres, pour rester fluide)
+const lamp=new T.SpotLight(0xffd6a0,2.8,8,.55,.9,1.6);lamp.position.set(.35,3.3,.35);lamp.target.position.set(0,.8,-.55);scene.add(lamp.target);lamp.castShadow=true;lamp.shadow.mapSize.set(2048,2048);lamp.shadow.bias=-.0004;lamp.shadow.radius=6;scene.add(lamp);
+// lueur douce sur le mur derrière
+const wash=new T.SpotLight(0xffc98a,.7,6,.9,1,1.6);wash.position.set(0,.5,-1.25);wash.target.position.set(0,1.7,-2.2);scene.add(wash.target);scene.add(wash);
+// liseré de lumière qui détache les objets noirs
+const rimL=new T.DirectionalLight(0xfff1de,.7);rimL.position.set(2.5,2.2,-3);scene.add(rimL);
+const rim2=new T.DirectionalLight(0xffe2bd,.35);rim2.position.set(-3,1.8,-2);scene.add(rim2);
+const fill=new T.DirectionalLight(0xffe9cf,.22);fill.position.set(1,2,5);scene.add(fill);
+
+const tex=(n,f,rep)=>{const c=document.createElement('canvas');c.width=c.height=n;f(c.getContext('2d'),n);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;if(rep)t.repeat.set(...rep);return t};
+const weave=tex(256,(g,n)=>{g.fillStyle='#808080';g.fillRect(0,0,n,n);for(let i=0;i<n;i+=4){g.fillStyle=i%8?'#8c8c8c':'#747474';g.fillRect(i,0,2,n);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(0,i,n,1)}},[5,3]);
+const plaster=tex(256,(g,n)=>{const im=g.createImageData(n,n);for(let i=0;i<im.data.length;i+=4){const v=120+Math.random()*16;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0)},[8,5]);
+const boards=tex(512,(g,n)=>{for(let i=0;i<8;i++){const v=150+((i*37)%30);g.fillStyle=`rgb(${v},${v-3},${v-8})`;g.fillRect(0,i*n/8,n,n/8-2);g.fillStyle='rgba(0,0,0,.07)';g.fillRect(0,i*n/8+n/8-2,n,2)}},[3,6]);
+
+const M={
+ wall:new T.MeshStandardMaterial({color:0x4f4840,roughness:.95,bumpMap:plaster,bumpScale:.003}),
+ floor:new T.MeshStandardMaterial({color:0x2a2622,roughness:.8}),
+ metal:new T.MeshStandardMaterial({color:0x111111,roughness:.45,metalness:.7,envMapIntensity:.4}),
+ gold:new T.MeshStandardMaterial({color:0xb8955a,roughness:.32,metalness:.9,envMapIntensity:.9}),
+ linen:new T.MeshStandardMaterial({color:0x8c867d,roughness:1,bumpMap:weave,bumpScale:.004}),
+ ceramic:new T.MeshPhysicalMaterial({color:0xf4f3ef,roughness:.35,clearcoat:.6}),
+ branch:new T.MeshStandardMaterial({color:0x2a2724,roughness:.9}),
+ stone:null
+};
+const mk=(g,m,c=true,r=true)=>{const o=new T.Mesh(g,m);o.castShadow=c;o.receiveShadow=r;return o};
+
+// pièce
+const floor=mk(new T.PlaneGeometry(30,30),M.floor,false);floor.rotation.x=-Math.PI/2;scene.add(floor);
+const wall=mk(new T.PlaneGeometry(30,12),M.wall,false);wall.position.set(0,6,-2.2);scene.add(wall);
+const base=mk(new T.BoxGeometry(30,.12,.03),M.wall,false);base.position.set(0,.06,-2.18);scene.add(base);
+
+// marbre noir veiné (dessiné ici, aucune image externe)
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const marble=tex(1024,(g,n)=>{g.fillStyle='#0b0a09';g.fillRect(0,0,n,n);
+ for(let i=0;i<60;i++){const x=rnd()*n,y=rnd()*n,r=60+rnd()*220,gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(70,62,52,'+(.05+rnd()*.08)+')');gr.addColorStop(1,'rgba(70,62,52,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
+ const vein=(x,y,a,len,w,al)=>{g.beginPath();g.moveTo(x,y);for(let i=0;i<len;i++){a+=(rnd()-.5)*.55;x+=Math.cos(a)*11;y+=Math.sin(a)*11;g.lineTo(x,y);if(rnd()<.025&&w>.9){g.stroke();vein(x,y,a+(rnd()-.5)*1.8,len*.4|0,w*.5,al*.7);g.beginPath();g.moveTo(x,y)}g.lineWidth=w;g.strokeStyle='rgba(214,198,170,'+al+')'}g.stroke()};
+ g.lineCap='round';g.lineJoin='round';
+ for(let i=0;i<7;i++)vein(rnd()*n*.5-80,rnd()*n,-.35+rnd()*.3,110,1+rnd()*1.6,.2+rnd()*.25);
+ for(let i=0;i<14;i++)vein(rnd()*n,rnd()*n,-.3+rnd()*.6,35,.7,.12)});
+marble.encoding=T.sRGBEncoding;marble.anisotropy=8;
+const marbleM=new T.MeshPhysicalMaterial({map:marble,roughness:.22,clearcoat:.6,clearcoatRoughness:.15,envMapIntensity:.35});
+// travertin clair pour les socles : les objets noirs se détachent
+const trav=tex(512,(g,n)=>{g.fillStyle='#9c8c75';g.fillRect(0,0,n,n);for(let y=0;y<n;y+=3){g.fillStyle='rgba('+(rnd()<.5?'60,48,34':'225,210,185')+','+(rnd()*.16)+')';g.fillRect(0,y+rnd()*3,n,1+rnd()*5)}for(let i=0;i<500;i++){g.fillStyle='rgba(55,42,28,'+(.12+rnd()*.3)+')';g.beginPath();g.ellipse(rnd()*n,rnd()*n,1+rnd()*5,.6+rnd()*1.3,0,0,7);g.fill()}});
+trav.encoding=T.sRGBEncoding;trav.anisotropy=8;
+const travM=new T.MeshStandardMaterial({map:trav,roughness:.75,bumpMap:trav,bumpScale:.002,envMapIntensity:.35});
+
+// table : plateau de marbre épais, filet doré, deux colonnes cannelées ; deux formats selon l'écran
+const TY=.78;
+const slab=(w,d,r,h,bev)=>{const p=new T.Shape();p.moveTo(-w/2+r,-d/2);p.lineTo(w/2-r,-d/2);p.quadraticCurveTo(w/2,-d/2,w/2,-d/2+r);p.lineTo(w/2,d/2-r);p.quadraticCurveTo(w/2,d/2,w/2-r,d/2);p.lineTo(-w/2+r,d/2);p.quadraticCurveTo(-w/2,d/2,-w/2,d/2-r);p.lineTo(-w/2,-d/2+r);p.quadraticCurveTo(-w/2,-d/2,-w/2+r,-d/2);
+ const g=new T.ExtrudeGeometry(p,{depth:h-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelOffset:-bev,bevelSegments:4,curveSegments:24});g.rotateX(-Math.PI/2);g.translate(0,bev,0);
+ const uv=g.attributes.uv,po=g.attributes.position,no=g.attributes.normal;for(let i=0;i<uv.count;i++){const flat=Math.abs(no.getY(i))>.5;uv.setXY(i,po.getX(i)*.33+.5+(flat?0:po.getZ(i)*.33),flat?po.getZ(i)*.44+.5:po.getY(i)*.9+.3)}return g};
+const fluted=(r,h)=>{const g=new T.CylinderGeometry(r,r,h,192,1,false),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),d=Math.hypot(x,z);if(d<r*.5)continue;const k=.93+.07*Math.abs(Math.sin(Math.atan2(z,x)*14));p.setX(i,x*k);p.setZ(i,z*k)}g.computeVertexNormals();return g};
+const legM=new T.MeshPhysicalMaterial({color:0x0d0c0b,roughness:.3,clearcoat:.5,envMapIntensity:.5});
+// socles : travertin, hauteurs différentes
+const disc=(r,h)=>{const b=.01,p=[new T.Vector2(0,0),new T.Vector2(r-b,0),new T.Vector2(r,b),new T.Vector2(r,h-b),new T.Vector2(r-b*.3,h-b*.3),new T.Vector2(r-b,h),new T.Vector2(r-2*b,h),new T.Vector2(0,h)];return new T.LatheGeometry(p,72)};
+const BS=.75*1.75;
+// clé : hauteur du socle
+const H={pistolet:.12,masseur:.07,masqueBlanc:.07,masqueNoir:.19,bottes:.035};
+// disposition : w = écran large (bottes à droite) ; p = téléphone debout (bottes devant)
+// tw, td, tz : largeur, profondeur, centre de la table ; leg : écart des colonnes ; th : hauteur de vue ; at : profondeur visée
+const LAY={
+ w:{tw:2.94,td:1.46,tz:-.55,leg:.95,th:25,at:-.55,vase:[-1.14,-.94],
+    pos:{pistolet:[-.91,-.34],masseur:[-.36,-.83],masqueBlanc:[.07,-.28],masqueNoir:[.29,-.76],bottes:[.99,-.55]},bRot:-.16,sRot:-.16},
+ p:{tw:2.1,td:1.86,tz:-.36,leg:.62,th:39,at:-.40,vase:[-.78,-1.03],
+    pos:{pistolet:[-.62,-.55],masseur:[-.02,-.97],masqueBlanc:[.42,-.61],masqueNoir:[.68,-.99],bottes:[.02,.25]},bRot:-1.49,sRot:-1.49}};
+const makeTable=L=>{const t=new T.Group();t.position.z=L.tz;scene.add(t);
+ const top=mk(slab(L.tw,L.td,.09,.085,.012),marbleM);top.position.y=TY-.085;t.add(top);
+ const trim=mk(slab(L.tw-.014,L.td-.014,.085,.014,.002),M.gold,false);trim.position.y=TY-.099;t.add(trim);
+ for(const sx of[-1,1]){const l=mk(fluted(.17,TY-.099),legM);l.position.set(sx*L.leg,(TY-.099)/2,0);t.add(l);
+  const ring=mk(new T.CylinderGeometry(.178,.178,.018,64),M.gold);ring.position.set(sx*L.leg,.009,0);t.add(ring)}
+ return t};
+const tables={w:makeTable(LAY.w),p:makeTable(LAY.p)};
+const stands={};
+const stand=(k,g)=>{const o=mk(g,travM);scene.add(o);stands[k]=o};
+stand('pistolet',disc(.19,H.pistolet));
+stand('masseur',slab(.64,.32,.15,H.masseur,.008));
+stand('masqueBlanc',disc(.23,H.masqueBlanc));
+stand('masqueNoir',disc(.23,H.masqueNoir));
+stand('bottes',slab(.66,1.38,.1,H.bottes,.008));
+
+// un faisceau de lumière par produit
+const beamMat=()=>new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{o:{value:.07}},
+ vertexShader:'varying vec3 n,v;varying float h;void main(){vec4 p=modelViewMatrix*vec4(position,1.);v=-p.xyz;n=normalMatrix*normal;h=uv.y;gl_Position=projectionMatrix*p;}',
+ fragmentShader:'uniform float o;varying vec3 n,v;varying float h;void main(){float f=pow(abs(dot(normalize(n),normalize(v))),2.5);float a=f*smoothstep(0.,.35,h)*(1.-smoothstep(.45,1.,h))*1.6*o;gl_FragColor=vec4(1.,.82,.58,a);}'});
+const beams={};
+for(const k of Object.keys(H)){const R2=k==='bottes'?.62:k==='masseur'?.46:.31;
+ const l=new T.SpotLight(0xffdcae,1.75,4,Math.atan(R2*1.05/1.75),.75,1.4);scene.add(l);scene.add(l.target);
+ const c=new T.Mesh(new T.CylinderGeometry(.03,R2,1.9,64,1,true),beamMat());c.rotation.x=.1;c.renderOrder=3;scene.add(c);
+ beams[k]={l,c,v:ITEMS[k].packs.includes('detente')?1:0}}
+// lumière qui suit l'objet qu'on prend en main
+const hero=new T.SpotLight(0xffeacc,0,5,.42,.8,1.4);scene.add(hero);scene.add(hero.target);
+
+// vase et branches à gauche
+const vp=[];for(let i=0;i<=24;i++){const t=i/24;vp.push(new T.Vector2(.06+.11*Math.sin(Math.PI*Math.min(1,t*1.05))+(t>.85?(t-.85)*.2:0),t*.42))}
+const VS=.82;
+const vg=new T.Group();vg.position.y=TY;vg.scale.setScalar(VS);scene.add(vg);
+vg.add(mk(new T.LatheGeometry(vp,48),M.ceramic));
+const br=(pts)=>{const c=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)));vg.add(mk(new T.TubeGeometry(c,40,.006,6,false),M.branch))};
+br([[0,.38,0],[-.05,.73,0],[-.16,1.08,-.03],[-.2,1.33,-.05]]);
+br([[0,.38,0],[.04,.66,.02],[.1,.86,0],[.15,1.0,-.02]]);
+br([[-.05,.73,0],[-.02,.98,.04],[.03,1.16,.05]]);
+// logo officiel sur le mur : lettres ivoire en relief, tranche dorée, halo de lumière derrière
+const LOGO_W=1.42,LOGO_Y=1.62;
+new T.TextureLoader().load('logo-complet.png',t=>{const img=t.image,iw=img.width,ih=img.height;
+ const flat=(w,h,pad,fn)=>{const c=document.createElement('canvas');c.width=w+2*pad;c.height=h+2*pad;const g=c.getContext('2d');fn(g,c);const x=new T.CanvasTexture(c);x.anisotropy=8;return x};
+ const white=document.createElement('canvas');white.width=iw*2;white.height=ih*2;const wg=white.getContext('2d');wg.drawImage(img,0,0,iw*2,ih*2);wg.globalCompositeOperation='source-in';wg.fillStyle='#fff';wg.fillRect(0,0,iw*2,ih*2);
+ const mask=flat(iw*2,ih*2,8,(g,c)=>{g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.drawImage(white,8,8)});
+ const pw=LOGO_W*(iw*2+16)/(iw*2),ph=pw*(ih*2+16)/(iw*2+16),geo=new T.PlaneGeometry(pw,ph),N=14,Z0=-2.185;
+ const side=new T.MeshStandardMaterial({color:0x9c7a45,roughness:.4,metalness:.75,alphaMap:mask,alphaTest:.5,envMapIntensity:.8,fog:false});
+ for(let i=0;i<N;i++){const m=new T.Mesh(geo,side);m.position.set(0,LOGO_Y,Z0+i*.0022);scene.add(m)}
+ const face=new T.Mesh(geo,new T.MeshStandardMaterial({color:0xe9dfcc,emissive:0x6a5d48,roughness:.6,alphaMap:mask,transparent:true,alphaTest:.04,depthWrite:false,fog:false}));face.position.set(0,LOGO_Y,Z0+N*.0022);face.renderOrder=2;scene.add(face);
+ const pad=260,halo=flat(iw*2,ih*2,pad,(g,c)=>{const off=c.width+100;[[190,.55],[80,.5],[26,.55]].forEach(([b,a])=>{g.shadowColor='rgba(255,190,110,'+a+')';g.shadowBlur=b;g.shadowOffsetX=off;g.drawImage(white,pad-off,pad);g.drawImage(white,pad-off,pad)})});
+ halo.encoding=T.sRGBEncoding;
+ const hw=LOGO_W*(iw*2+2*pad)/(iw*2),hh=hw*(ih*2+2*pad)/(iw*2+2*pad);
+ const h=new T.Mesh(new T.PlaneGeometry(hw,hh),new T.MeshBasicMaterial({map:halo,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.85,fog:false,toneMapped:false}));h.position.set(0,LOGO_Y,-2.195);scene.add(h)});
+
+// objets : modèles 3D réels, chacun sur son socle
+const pick=[],items={};
+// l'objet est centré sur un pivot : posé sur la table, il prend sa pose debout quand on le prend
+// size = plus grande dimension réelle × 1,75 : tous les objets à la même échelle
+// matières propres par objet (remplacent les réglages bruts des modèles allégés)
+const MATS={pistolet:{r:.4,m:.3,cc:.25},masseur:{r:.72,m:0,cc:0},masqueBlanc:{r:.3,m:.05,cc:.6},masqueNoir:{r:.28,m:.25,cc:.5},bottes:{r:.62,m:0,cc:0}};
+function matiere(key,model){const c=MATS[key];if(!c)return;model.traverse(o=>{if(!o.isMesh)return;const old=o.material;
+ const m=new T.MeshPhysicalMaterial({vertexColors:true,roughness:c.r,metalness:c.m,clearcoat:c.cc,clearcoatRoughness:.25,envMapIntensity:1.2,side:old.side});o.material=m;old.dispose()})}
+function placeGLB(key,model,size,rotY,restE,standE,zoom){matiere(key,model);
+ const restPos=new T.Vector3(0,TY+H[key],0);
+ const wrap=new T.Group();wrap.add(model);
+ const bb=new T.Box3().setFromObject(wrap),sz=bb.getSize(new T.Vector3()),c=bb.getCenter(new T.Vector3());
+ const qr=new T.Quaternion().setFromEuler(new T.Euler(...restE)),qs=new T.Quaternion().setFromEuler(new T.Euler(...standE));
+ const dims=q=>{const m=new T.Matrix4().makeRotationFromQuaternion(q);return new T.Box3(sz.clone().multiplyScalar(-.5),sz.clone().multiplyScalar(.5)).applyMatrix4(m).getSize(new T.Vector3())};
+ const r=dims(qr),s=size/Math.max(sz.x,sz.y,sz.z);wrap.scale.setScalar(s);wrap.position.set(-c.x*s,-c.y*s,-c.z*s);
+ const pivot=new T.Group();pivot.add(wrap);pivot.quaternion.copy(qr);pivot.position.y=r.y*s/2;
+ // boîte invisible pour le toucher (plus rapide que le maillage détaillé)
+ const box=new T.Mesh(new T.BoxGeometry(sz.x*s*1.12,sz.y*s*1.12,sz.z*s*1.12),new T.MeshBasicMaterial({visible:false}));box.userData.key=key;pivot.add(box);pick.push(box);
+ const holder=new T.Group();holder.add(pivot);
+ const g=new T.Group();g.add(holder);g.position.copy(restPos);g.rotation.y=rotY;scene.add(g);
+ const standH=dims(qs).y*s/2;
+ g.userData={key,rest:restPos.clone(),restRot:rotY,rot0:rotY,t:0,zoom,
+  pivot:{o:pivot,qr,qs,lyingH:r.y*s/2,standH}};items[key]=g;
+ model.traverse(o=>{if(o.isMesh)o.userData.model=true});
+}
+function loadGLB(data,cb,fin){
+ const rate=e=>{window.__err=String(e);rates++;fin()};
+ const parse=ab=>new T.GLTFLoader().parse(ab,'',g=>{const m=g.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material.envMapIntensity=1.1}});cb(m);layout();setPack(pack);arrives++;fin()},rate);
+ const slow=()=>{const raw=atob(data),buf=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);return buf.buffer};
+ try{fetch('data:application/octet-stream;base64,'+data).then(r=>r.arrayBuffer()).then(parse,()=>{try{parse(slow())}catch(e){rate(e)}})}catch(e){try{parse(slow())}catch(e2){rate(e2)}}
+}
+const HP=Math.PI/2;
+// tailles réelles (estimations à confirmer) : pistolet ≈ 19 cm, masseur ≈ 40 cm, masques ≈ 22 cm de large, bottes affichées un peu réduites
+// place chaque chose selon la forme de l'écran
+let cur='w';
+function layout(){const L=LAY[cur];tables.w.visible=cur==='w';tables.p.visible=cur==='p';vg.position.x=L.vase[0];vg.position.z=L.vase[1];
+ for(const k of Object.keys(H)){const[x,z]=L.pos[k],y=TY+H[k];stands[k].position.set(x,TY,z);if(k==='bottes')stands[k].rotation.y=L.sRot;
+  const b=beams[k];b.l.position.set(x,y+1.75,z+.28);b.l.target.position.set(x,y,z);b.c.position.set(x,y+.95,z+.1);
+  const g=items[k];if(g){g.userData.rest.set(x,y,z);g.userData.restRot=k==='bottes'?L.bRot:g.userData.rot0}}}
+layout();
+const K=1.75;
+// la table s'affiche tout de suite ; chaque fichier est ensuite chargé à son tour (mo = poids en Mo)
+const MODELES={
+ pistolet:{f:'pistolet',g:'PISTOLET_GLB',mo:2.6,pose:m=>{m.rotation.z=HP;placeGLB('pistolet',m,.186*K,.55,[0,0,-HP],[0,0,-HP],1.75)}},
+ masseur:{f:'masseur',g:'MASSEUR_GLB',mo:.8,pose:m=>placeGLB('masseur',m,.40*K,0,[-.04,0,0],[0,0,0],1)},
+ masqueBlanc:{f:'masque-blanc',g:'MASQUE_BLANC_GLB',mo:2.5,pose:m=>placeGLB('masqueBlanc',m,.22*K,-.32,[0,0,0],[.12,0,0],1.6)},
+ masqueNoir:{f:'masque-noir',g:'MASQUE_NOIR_GLB',mo:2.5,pose:m=>placeGLB('masqueNoir',m,.22*K*1.002/.78,-.5,[0,0,0],[.12,0,0],1.6)},
+ bottes:{f:'bottes',g:'BOTTES_GLB',mo:1.2,pose:m=>placeGLB('bottes',m,BS,0,[0,Math.PI,0],[.85,Math.PI,0],.73)}};
+const aVenir=Object.keys(MODELES);let arrives=0,rates=0;
+function suivant(){const h=document.getElementById('hint');
+ if(!aVenir.length){if(window.parent!==window)window.parent.postMessage({type:'mc-complet'},'*');h.textContent=rates?'Une partie du matériel n’a pas pu s’afficher':'Touchez un objet pour le découvrir';return}
+ // d'abord les objets du pack choisi, les plus légers en premier
+ aVenir.sort((a,b)=>(ITEMS[b].packs.includes(pack)-ITEMS[a].packs.includes(pack))||MODELES[a].mo-MODELES[b].mo);
+ const d=MODELES[aVenir.shift()];
+ h.textContent='Le matériel arrive… '+arrives+' sur 5';
+ const s=document.createElement('script');s.src=d.f+'-data.js';
+ s.onload=()=>{const data=window[d.g];window[d.g]=null;s.remove();setTimeout(()=>loadGLB(data,d.pose,suivant),40)};
+ s.onerror=()=>{s.remove();rates++;suivant()};
+ document.head.appendChild(s)}
+setTimeout(suivant,60);
+
+// pack sélectionné : tout reste sur la table, les objets hors pack deviennent transparents
+let pack='detente';
+const setPack=p=>{if(window.parent!==window&&p!==pack)window.parent.postMessage({type:'mc-pack',pack:p},'*');pack=p;document.querySelectorAll('.packs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+ Object.values(items).forEach(g=>{const on=ITEMS[g.userData.key].packs.includes(p);g.traverse(o=>{if(o.isMesh&&o.userData.model){const m=o.material;m.transparent=false;m.opacity=1;const c=MATS[g.userData.key]||{r:.6,m:0,cc:0};m.color.setScalar(on?1:.1);m.envMapIntensity=on?1.2:.05;m.roughness=on?c.r:1;m.metalness=on?c.m:0;if('clearcoat' in m)m.clearcoat=on?c.cc:0;m.needsUpdate=true;o.castShadow=true}})});
+ if(active&&!ITEMS[active].packs.includes(p))release()};
+document.querySelectorAll('.packs button').forEach(b=>b.addEventListener('click',()=>setPack(b.dataset.p)));
+
+// toucher un objet : il se lève, vient vers nous et tourne
+let active=null;const sheet=document.getElementById('sheet'),hint=document.getElementById('hint');
+const showSheet=k=>{const d=ITEMS[k];document.getElementById('sName').textContent=d.name;document.getElementById('sIntro').textContent=d.intro;document.getElementById('sTag').textContent=d.tag;document.getElementById('sList').hidden=!d.list.length;document.getElementById('sList').innerHTML=d.list.map(x=>'<li>'+x+'</li>').join('');sheet.classList.add('on')};
+const take=k=>{if(!items[k]||!ITEMS[k].packs.includes(pack))return;active=k;showSheet(k);hint.style.opacity=0};
+const release=()=>{active=null;sheet.classList.remove('on')};
+document.getElementById('back').addEventListener('click',release);
+window.__take=take;window.__release=release;
+const ray=new T.Raycaster(),ptr=new T.Vector2();let downAt=null;
+stage.addEventListener('pointerdown',e=>{downAt={x:e.clientX,y:e.clientY}});
+stage.addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)>8)return;
+ const r=R.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ ray.setFromCamera(ptr,cam);const hit=ray.intersectObjects(pick.filter(o=>ITEMS[o.userData.key].packs.includes(pack)),false)[0];
+ if(hit){const k=hit.object.userData.key;active===k?release():take(k)}else if(active&&!e.target.closest('.sheet'))release()});
+// léger mouvement de caméra avec la souris / le doigt
+let px=0,tpx=0;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();tpx=((e.clientX-r.left)/r.width-.5)});
+
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+new ResizeObserver(size).observe(stage);size();
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let last=performance.now();
+const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+ px+=(tpx-px)*Math.min(1,dt*3);
+ const wide=stage.clientWidth>=1000,tn=Math.tan(32*Math.PI/360)*cam.aspect,portrait=cam.aspect<1,want=portrait?'p':'w';
+ if(want!==cur){cur=want;layout()}
+ const L=LAY[cur];
+ let fe=0;for(const g of Object.values(items))fe=Math.max(fe,ease(g.userData.t));
+ const dist=Math.max(portrait?5.2:4.35,L.tw*(portrait?.47:.60)/tn),TH=L.th*Math.PI/180;
+ const sway=Math.sin(now/4200)*.06*(1-fe);
+ const bt=new T.Vector3(px*.1,TY+(portrait?.14:.36),L.at),bp=new T.Vector3(px*.55+sway,bt.y+dist*Math.sin(TH),bt.z+dist*Math.cos(TH));
+ scene.fog.near=dist+.9;scene.fog.far=dist+7;cam.fov=32;
+ if(!wide&&fe>0){const fp=new T.Vector3(0,TY+.98,3.25),ft=new T.Vector3(0,TY+.66,-.15);bp.lerp(fp,fe);bt.lerp(ft,fe)}
+ cam.position.copy(bp);cam.lookAt(bt);
+ const W2=stage.clientWidth,H2=stage.clientHeight;if(!wide&&fe>0)cam.setViewOffset(W2,H2,0,H2*.25*fe,W2,H2);else cam.clearViewOffset();
+ let held=null;
+ for(const g of Object.values(items)){const u=g.userData,on=active===u.key;
+  u.t+=Math.sign((on?1:0)-u.t)*Math.min(Math.abs((on?1:0)-u.t),dt*1.4);const e=ease(u.t);
+  // l'objet pris en main est centré dans la zone visible
+  const lift=wide?new T.Vector3(-.28,TY+.56-u.pivot.standH*u.zoom,.3):new T.Vector3(0,TY+.72-u.pivot.standH*u.zoom,.2);
+  g.position.lerpVectors(u.rest,lift,e);g.position.y+=Math.sin(Math.PI*e)*.12;
+  g.scale.setScalar(1+(u.zoom-1)*e);if(on){if(u.t<.02)u.spin=0;u.spin=(u.spin||0)+dt*.6}
+  let sp=(u.spin||0)%(Math.PI*2);if(sp>Math.PI)sp-=Math.PI*2;g.rotation.y=u.restRot*(1-e)+(on?u.spin||0:sp)*e;
+  const pv=u.pivot;pv.o.quaternion.copy(pv.qr).slerp(pv.qs,e);pv.o.position.y=pv.lyingH+(pv.standH-pv.lyingH)*e;
+  if(e>0&&(!held||e>held.e))held={g,e,h:pv.standH*u.zoom}}
+ for(const[k,b]of Object.entries(beams)){const goal=ITEMS[k].packs.includes(pack)?1:0;b.v+=(goal-b.v)*Math.min(1,dt*4);
+  const k2=b.v*(1-.75*fe),bo=k==='bottes';b.l.intensity=.15+(bo?1.35:1.6)*k2;b.c.material.uniforms.o.value=(bo?.05:.07)*k2;b.c.visible=k2>.02}
+ hero.intensity=held?2.4*held.e:0;if(held){hero.position.set(held.g.position.x+.5,held.g.position.y+1.4,held.g.position.z+1.1);hero.target.position.set(held.g.position.x,held.g.position.y+held.h,held.g.position.z)}
+ R.render(scene,cam);requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+window.__ok=true;
+// la page Location choisit le pack
+let recu=null;window.addEventListener('message',e=>{const m=e.data;if(e.source!==window.parent||!m||m.type!=='mc-vitrine'||!['detente','jambes','total'].includes(m.pack))return;if(m.pack!==recu){recu=m.pack;if(m.pack!==pack){pack=m.pack;setPack(m.pack)}}});
+if(window.parent!==window)window.parent.postMessage({type:'mc-pret'},'*');
+}
+</script>
+</body>
+</html>
