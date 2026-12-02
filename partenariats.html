@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#161412">
 <link rel="icon" type="image/png" href="971402409cc9c9b9c854e4bae04f466d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FAF7F2}
@@ -93,6 +94,13 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 .mc-dot{height:24px!important;padding:8px 0!important;background-clip:content-box!important}
 </style>
 <script src="dc.js"></script>
+<style>
+/* v18 audit : accessibilité, sans changement visuel */
+:focus-visible{outline:2px solid #B8925A;outline-offset:3px}
+footer a:not([aria-label]){padding-block:11px;margin-block:-11px}
+a.mc-link{display:inline-block;padding-block:12px;margin-block:-12px}
+header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:-7px}
+</style>
 </head>
 <body>
 <div id="dc-root"></div>
@@ -243,7 +251,7 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 </div>
 <div style="flex: 0 1 340px; min-width: 0; margin: 0 auto">
 <div style="position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 72vh; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #E3D9CA; box-shadow: 0 24px 50px rgba(22,20,18,0.14)">
-<video src="video-pft-massage.mp4" poster="poster-pft-massage.jpg" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" aria-label="Massage aux ventouses pendant une intervention en club" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<video ref="{{ lazyRef }}" data-src="video-pft-massage.mp4" poster="poster-pft-massage.jpg" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" aria-label="Massage aux ventouses pendant une intervention en club" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 </div>
 </div>
 </div>
@@ -406,6 +414,7 @@ class Component extends DCLogic {
     if (vers && vers.page === MC_PAGE) { Object.assign(this.state, vers.st); try { window.sessionStorage.removeItem('mc_vers'); } catch (e) {} }
   }
   componentDidMount() {
+    this.onEsc = (e) => { if (e.key === 'Escape' && (this.state.menu || this.state.bookOpen || this.state.reviewsOpen)) this.setState({ menu: false, bookOpen: false, reviewsOpen: false }); }; window.addEventListener('keydown', this.onEsc);
     this.tHero = setInterval(() => this.setState((s) => ({ hero: (s.hero + 1) % 5 })), 5500);
     this.onHash = () => { try { const h = (window.location.hash || '').slice(1); if (['basic', 'full', 'ultimate'].indexOf(h) >= 0) { this.setState({ formule: h, kind: h, chosen: true }); setTimeout(() => { const el = document.getElementById('seances'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 320); } } catch (e) {} };
     window.addEventListener('hashchange', this.onHash); this.onHash();

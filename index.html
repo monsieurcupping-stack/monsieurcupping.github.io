@@ -35,6 +35,7 @@
 <meta name="theme-color" content="#161412">
 <link rel="icon" type="image/png" href="971402409cc9c9b9c854e4bae04f466d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FAF7F2}
@@ -151,6 +152,13 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 </style>
 <script src="dc.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", "@id": "https://monsieurcupping.fr/#entreprise", "name": "Monsieur Cupping", "url": "https://monsieurcupping.fr/", "description": "Massage, hijama sèche (cupping) et récupération à domicile pour hommes, jusqu’à 25 km autour de Noyelles-Godault. Location de matériel.", "telephone": "+33761831586", "image": "https://monsieurcupping.fr/3785d6cefe060b73457ff3d0f744ca60.jpg", "logo": "https://monsieurcupping.fr/05bd14b50852b5a9bdbd46306395f56d.png", "address": {"@type": "PostalAddress", "addressLocality": "Noyelles-Godault", "postalCode": "62950", "addressCountry": "FR"}, "areaServed": {"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 50.4178, "longitude": 2.9933}, "geoRadius": 25000}, "priceRange": "35 € - 55 €", "sameAs": ["https://www.instagram.com/monsieur.cupping/", "https://www.snapchat.com/add/monsieurcupping"]}</script>
+<style>
+/* v18 audit : accessibilité, sans changement visuel */
+:focus-visible{outline:2px solid #B8925A;outline-offset:3px}
+footer a:not([aria-label]){padding-block:11px;margin-block:-11px}
+a.mc-link{display:inline-block;padding-block:12px;margin-block:-12px}
+header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:-7px}
+</style>
 </head>
 <body>
 <div id="dc-root"></div>
@@ -562,6 +570,9 @@ class Component extends DCLogic {
     if (vers && vers.page === MC_PAGE) { Object.assign(this.state, vers.st); try { window.sessionStorage.removeItem('mc_vers'); } catch (e) {} }
   }
   componentDidMount() {
+    this.vidGo = () => { try { const c = navigator.connection; if (c && c.saveData) return; } catch (e) {} setTimeout(() => this.setState({ vidPret: true }), 300); };
+    if (document.readyState === 'complete') this.vidGo(); else window.addEventListener('load', this.vidGo, { once: true });
+    this.onEsc = (e) => { if (e.key === 'Escape' && (this.state.menu || this.state.bookOpen || this.state.reviewsOpen)) this.setState({ menu: false, bookOpen: false, reviewsOpen: false }); }; window.addEventListener('keydown', this.onEsc);
     this.tHero = setInterval(() => this.setState((s) => ({ hero: (s.hero + 1) % 5 })), 5500);
     this.onHash = () => { try { const h = (window.location.hash || '').slice(1); if (['basic', 'full', 'ultimate'].indexOf(h) >= 0) { this.setState({ formule: h, kind: h, chosen: true }); setTimeout(() => { const el = document.getElementById('seances'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 320); } } catch (e) {} };
     window.addEventListener('hashchange', this.onHash); this.onHash();
@@ -587,7 +598,7 @@ class Component extends DCLogic {
     const REELS = {
       fhd: { src: B + 'video-accueil-domicile.mp4', poster: B + 'poster-accueil.jpg', alt: 'J’arrive chez le client avec le matériel, puis la séance : massage, bottes Jolt, pistolet, ventouses' }
     };
-    const reel = REELS.fhd;
+    const reel = s.vidPret ? REELS.fhd : { ...REELS.fhd, src: '' };
 
     // ---------- Prix ----------
     const SEANCES = { basic: { name: 'Basic', p: [35, 35] }, full: { name: 'Full', p: [45, 40] }, ultimate: { name: 'Ultimate', p: [55, 50] } };

@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#161412">
 <link rel="icon" type="image/png" href="971402409cc9c9b9c854e4bae04f466d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FAF7F2}
@@ -28,6 +29,13 @@ a{color:#7E5F2E}a:hover{color:#161412}
 @media (max-width: 600px){.mc-dl{grid-template-columns:1fr!important;gap:2px!important}.mc-dl dd{margin-bottom:12px!important;overflow-wrap:anywhere}}
 </style>
 <script src="dc.js"></script>
+<style>
+/* v18 audit : accessibilité, sans changement visuel */
+:focus-visible{outline:2px solid #B8925A;outline-offset:3px}
+footer a:not([aria-label]){padding-block:11px;margin-block:-11px}
+a.mc-link{display:inline-block;padding-block:12px;margin-block:-12px}
+header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:-7px}
+</style>
 </head>
 <body>
 <div id="dc-root"></div>

@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réserver · Monsieur Cupping</title>
-<meta name="description" content="Massage, hijama sèche (cupping) et récupération à domicile pour hommes, jusqu’à 25 km autour de Noyelles-Godault. Location de matériel. 5/5 sur Google.">
+<meta name="description" content="Réservez votre séance ou votre location Monsieur Cupping en deux minutes : choisissez la formule, le lieu, puis envoyez votre demande sur WhatsApp.">
 <link rel="canonical" href="https://monsieurcupping.fr/reserver.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Réserver · Monsieur Cupping">
-<meta property="og:description" content="Massage, hijama sèche (cupping) et récupération à domicile pour hommes, jusqu’à 25 km autour de Noyelles-Godault. Location de matériel. 5/5 sur Google.">
+<meta property="og:description" content="Réservez votre séance ou votre location Monsieur Cupping en deux minutes : choisissez la formule, le lieu, puis envoyez votre demande sur WhatsApp.">
 <meta property="og:image" content="https://monsieurcupping.fr/3785d6cefe060b73457ff3d0f744ca60.jpg">
 <meta property="og:locale" content="fr_FR">
 <meta name="theme-color" content="#161412">
 <link rel="icon" type="image/png" href="971402409cc9c9b9c854e4bae04f466d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FAF7F2}
@@ -92,6 +93,13 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 .mc-dot{height:24px!important;padding:8px 0!important;background-clip:content-box!important}
 </style>
 <script src="dc.js"></script>
+<style>
+/* v18 audit : accessibilité, sans changement visuel */
+:focus-visible{outline:2px solid #B8925A;outline-offset:3px}
+footer a:not([aria-label]){padding-block:11px;margin-block:-11px}
+a.mc-link{display:inline-block;padding-block:12px;margin-block:-12px}
+header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:-7px}
+</style>
 </head>
 <body>
 <div id="dc-root"></div>
@@ -444,6 +452,7 @@ class Component extends DCLogic {
     if (vers && vers.page === MC_PAGE) { Object.assign(this.state, vers.st); try { window.sessionStorage.removeItem('mc_vers'); } catch (e) {} }
   }
   componentDidMount() {
+    this.onEsc = (e) => { if (e.key === 'Escape' && (this.state.menu || this.state.bookOpen || this.state.reviewsOpen)) this.setState({ menu: false, bookOpen: false, reviewsOpen: false }); }; window.addEventListener('keydown', this.onEsc);
     this.tHero = setInterval(() => this.setState((s) => ({ hero: (s.hero + 1) % 5 })), 5500);
     this.onHash = () => { try { const h = (window.location.hash || '').slice(1); if (['basic', 'full', 'ultimate'].indexOf(h) >= 0) { this.setState({ formule: h, kind: h, chosen: true }); setTimeout(() => { const el = document.getElementById('seances'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 320); } } catch (e) {} };
     window.addEventListener('hashchange', this.onHash); this.onHash();
