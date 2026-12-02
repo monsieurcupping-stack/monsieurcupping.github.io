@@ -286,9 +286,12 @@ function pompe(){if(occupe||!file.length)return;file.sort((a,b)=>(ITEMS[b.k].pac
  const d=file.shift();occupe=true;setTimeout(()=>loadGLB(d.data,MODELES[d.k].pose,()=>{occupe=false;hintN();pompe()}),16)}
 // tous les fichiers sont téléchargés en même temps (et non plus l'un après l'autre)
 function charger(){if(lances)return;lances=true;hintN();
- for(const k of Object.keys(MODELES)){const d=MODELES[k],s=document.createElement('script');s.src=d.f+'-data.js';s.async=true;
-  s.onload=()=>{const data=window[d.g];window[d.g]=null;s.remove();file.push({k,data});pompe()};
-  s.onerror=()=>{s.remove();rates++;hintN()};document.head.appendChild(s)}}
+ for(const k of Object.keys(MODELES))prendre(k,0)}
+// si un fichier arrive coupé (connexion faible), on le redemande jusqu'à deux fois
+function prendre(k,essai){const d=MODELES[k],s=document.createElement('script');s.src=d.f+'-data.js'+(essai?'?r='+essai:'');s.async=true;
+ const rate=()=>{s.remove();if(essai<2)setTimeout(()=>prendre(k,essai+1),800*(essai+1));else{rates++;hintN()}};
+ s.onload=()=>{const data=window[d.g];window[d.g]=null;if(typeof data!=='string'||data.length<1000)return rate();s.remove();file.push({k,data});pompe()};
+ s.onerror=rate;document.head.appendChild(s)}
 setTimeout(charger,0);
 
 // pack sélectionné : tout reste sur la table, les objets hors pack deviennent transparents
