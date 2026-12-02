@@ -108,7 +108,8 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 .mc-vphoto iframe{position:absolute;inset:0;transition:opacity .6s}
 .mc-vphoto iframe[data-pret=non]{opacity:0}
 @media(max-width:899px){.mc-vstage{height:auto;min-height:0;max-height:none;aspect-ratio:900/1070;max-width:560px}}
-@media(min-width:900px){.mc-vphoto img{display:none}.mc-vphoto iframe[data-pret=non]{opacity:1}}
+@media(min-width:900px){.mc-vphoto img{object-fit:contain;object-position:50% 50%}.mc-vphoto:has(iframe) img{display:none}.mc-vphoto iframe[data-pret=non]{opacity:1}}
+.mc-v3d{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(22,20,18,.82);color:#F4EFE7;border:1px solid #B8925A;border-radius:2px;padding:15px 22px;font-family:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
 .mc-vload{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:inherit;color:#F4EFE7;background:radial-gradient(circle at 50% 45%,#2E2A26,#161412 70%);border:0;cursor:pointer}
 
 @media(min-width:900px){.mc-vstage{height:min(640px,74vh);min-height:480px}.mc-band{padding-top:108px!important}}
@@ -270,6 +271,7 @@ header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:
 </div>
 <div class="mc-vstage">
 <div class="mc-vphoto"><img src="table-tel.jpg" width="900" height="1070" alt="Le matériel de location posé sur une table en marbre noir : pistolet de massage, masseur nuque, deux masques yeux et bottes de compression">
+<template data-if="lent3d"><button type="button" class="mc-v3d" onClick="{{ voir3dMain }}">Voir la table en 3D</button></template>
 <template data-if="voir3d"><iframe src="table.html" data-pret="{{ pret3d }}" title="La table de location en 3D : touchez un objet pour le découvrir"></iframe></template>
 </div>
 </div>
@@ -422,7 +424,7 @@ class Component extends DCLogic {
       kind: 'full', lieu: 'place', pers: 1, opts: { jolt: false, pad: false, ventouses: false },
       locItem: 'total', locDuree: 'semaine', remise: 'place', avecSeance: false, sent: false,
       chosen: false, cPrenom: '', cTel: '', cVille: '', cCreneaux: '',
-      vitrine: '', pret3d: 'non', voir3d: false
+      vitrine: '', pret3d: 'non', voir3d: false, lent3d: false
     };
     Object.assign(this.state, mcChoixGardes(this.state));
     const vers = mcLire('mc_vers');
@@ -432,7 +434,8 @@ class Component extends DCLogic {
   envoyerVitrine() { const f = document.querySelector('#vitrine iframe'); if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'mc-vitrine', pack: this.vitrinePack() }, '*'); }
   componentDidUpdate() { this.envoyerVitrine(); }
   componentDidMount() {
-    this.go3d = () => { const c = navigator.connection; if (c && (c.saveData || /2g|3g/.test(c.effectiveType || ''))) return; this.setState({ voir3d: true }); };
+    this.go3d = () => { const c = navigator.connection; if (c && (c.saveData || /2g|3g/.test(c.effectiveType || ''))) { this.setState({ lent3d: true }); return; } this.setState({ voir3d: true }); };
+    this.go3dMain = () => this.setState({ voir3d: true, lent3d: false });
     if (window.innerWidth >= 900 || document.readyState === 'complete') this.go3d(); else window.addEventListener('load', () => setTimeout(this.go3d, 200), { once: true });
     this.onEsc = (e) => { if (e.key === 'Escape' && (this.state.menu || this.state.bookOpen || this.state.reviewsOpen)) this.setState({ menu: false, bookOpen: false, reviewsOpen: false }); }; window.addEventListener('keydown', this.onEsc);
     this.onVitrine = (e) => {
@@ -789,7 +792,7 @@ class Component extends DCLogic {
       stars: ATH.map((x, i) => ({ ...x, i })).filter((x) => x.star).map((x) => ({ hasVid: (x.gallery || []).some((g) => g.vid), name: x.name, status: x.status, hasRec: !!x.record, record: x.record || '', title: x.title || '', img: x.gallery[0].src, alt: x.gallery[0].alt, pos: x.gallery[0].pos, see: () => { const st = { athlete: x.i, athImg: 1 }; mcVers('a-propos.html', st); this.setState(st); } })),
       formules, options,
       storySteps, prevStep: () => this.setState({ story: (s.story + 3) % 4 }), nextStep: () => this.setState({ story: (s.story + 1) % 4 }), storyNum: '0' + (s.story + 1),
-      voir3d: s.voir3d, pret3d: s.pret3d,
+      voir3d: s.voir3d, pret3d: s.pret3d, lent3d: s.lent3d, voir3dMain: this.go3dMain,
       vtabs: packs.map((x) => ({ name: x.name.replace('Pack ', ''), price: x.price, pressed: x.k === this.vitrinePack() ? 'true' : 'false', pick: () => this.setState({ vitrine: x.k }) })),
       vit: packs.find((x) => x.k === this.vitrinePack()) || packs[0],
       durees, dureeNote, packs, locSteps,
