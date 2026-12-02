@@ -90,6 +90,28 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 @media (max-width: 899px),(orientation: landscape) and (max-height: 500px){.mc-reel > div[aria-hidden]{background:linear-gradient(180deg,rgba(22,20,18,.4) 0%,rgba(22,20,18,.1) 20%,rgba(22,20,18,.4) 46%,rgba(22,20,18,.9) 100%)!important}}
 @media (orientation: landscape) and (max-height: 500px){.mc-mbar{display:none!important}footer{padding-bottom:0!important}header{height:auto!important;min-height:100vh!important}#accueil{position:relative!important;padding-top:96px!important}.mc-hero-copy .mc-h1{font-size:38px!important}}
 .mc-dot{height:24px!important;padding:8px 0!important;background-clip:content-box!important}
+/* table 3D */
+.mc-vtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:620px;margin:0 auto;padding:0 clamp(14px,4vw,24px)}
+.mc-vtab{font-family:inherit;color:#F4EFE7;background:transparent;border:1px solid rgba(184,146,90,.38);border-radius:2px;padding:10px 6px;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.mc-vtab[aria-pressed="true"]{background:#B8925A;border-color:#B8925A;color:#161412}
+.mc-vtab:focus-visible{outline:2px solid #E9D9B8;outline-offset:2px}
+.mc-vname{font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;line-height:1.35;text-align:center}
+.mc-vprice{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:27px;line-height:1}
+.mc-vstage{height:min(760px,82vh);min-height:520px;max-width:1500px;margin:0 auto}
+.mc-vstage iframe{width:100%;height:100%;border:0;display:block;background:#161412}
+.mc-vbar{max-width:900px;margin:6px auto 0;padding:18px clamp(20px,4vw,28px) 0;border-top:1px solid rgba(184,146,90,.32);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.mc-vbook{background:#B8925A;color:#161412 !important;text-decoration:none;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:16px 24px;border-radius:2px;text-align:center}
+@media(max-width:899px){.mc-vstage{height:calc(100vh - 300px);height:calc(100svh - 300px);min-height:520px;max-height:680px}#vitrine .mc-vbar{margin-left:14px;margin-right:14px;padding-left:6px;padding-right:6px}.mc-vbook{flex:1 1 100%}}
+.mc-vphoto{position:relative;height:100%;background:#161412}
+.mc-vphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
+.mc-vphoto iframe{position:absolute;inset:0;transition:opacity .6s}
+.mc-vphoto iframe[data-pret=non]{opacity:0}
+@media(max-width:899px){.mc-vstage{height:auto;min-height:0;max-height:none;aspect-ratio:900/1070;max-width:560px}}
+@media(min-width:900px){.mc-vphoto img{display:none}.mc-vphoto iframe[data-pret=non]{opacity:1}}
+.mc-vload{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:inherit;color:#F4EFE7;background:radial-gradient(circle at 50% 45%,#2E2A26,#161412 70%);border:0;cursor:pointer}
+
+@media(min-width:900px){.mc-vstage{height:min(640px,74vh);min-height:480px}.mc-band{padding-top:108px!important}}
+.mc-vload b{border:1px solid #B8925A;border-radius:2px;padding:15px 22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 </style>
 <script src="dc.js"></script>
 </head>
@@ -113,7 +135,7 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 </nav>
 
 <!-- RÉSERVER : CHOIX DU CANAL -->
-<template data-if="bookOpen">
+<div><template data-if="bookOpen">
 <div role="dialog" aria-modal="true" aria-label="Réserver" style="position: fixed; inset: 0; z-index: 70; background: rgba(14,13,12,0.6); display: flex; align-items: flex-end; justify-content: center">
 <button type="button" onClick="{{ closeBook }}" aria-label="Fermer" style="position: absolute; inset: 0; background: transparent; border: 0; cursor: pointer"></button>
 <div class="mc-rise" style="position: relative; width: 100%; max-width: 520px; background: #FAF7F2; color: #161412; padding: 26px 22px calc(26px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; box-sizing: border-box; margin: 0 auto; max-height: 92vh; overflow-y: auto">
@@ -138,10 +160,10 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 </div>
 </div>
 </div>
-</template>
+</template></div>
 
 <!-- MENU PLEIN ECRAN -->
-<template data-if="menuOpen">
+<div><template data-if="menuOpen">
 <div class="mc-menu" role="dialog" aria-modal="true" aria-label="Menu" style="position: fixed; inset: 0; z-index: 60; background: #FAF7F2; display: flex; flex-wrap: wrap; overflow-y: auto">
 <div style="flex: 999 1 560px; min-width: 0; padding: 26px clamp(20px, 5vw, 72px) 60px; box-sizing: border-box">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px">
@@ -179,10 +201,10 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 </div>
 </div>
 </div>
-</template>
+</template></div>
 
 <!-- ONGLET TOUS LES AVIS -->
-<template data-if="reviewsOpen">
+<div><template data-if="reviewsOpen">
 <div class="mc-menu" role="dialog" aria-modal="true" aria-label="Tous les avis" style="position: fixed; inset: 0; z-index: 60; background: #FAF7F2; overflow-y: auto">
 <div style="max-width: 1240px; margin: 0 auto; padding: 26px clamp(20px, 5vw, 72px) 70px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 36px">
@@ -212,7 +234,7 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 </div>
 </div>
 </div>
-</template>
+</template></div>
 
 <div style="position: fixed; top: 0; left: 0; right: 0; z-index: 44; background: rgba(22,20,18,0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(184,146,90,0.22); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 12px clamp(16px, 4vw, 56px)">
 <button type="button" onClick="{{ openMenu }}" aria-label="Menu" class="mc-btn mc-ghost-w mc-top-menu" style="justify-self: start; font-family: inherit; color: #FFFFFF; background: transparent; border: 1px solid rgba(255,255,255,0.6); padding: 12px 18px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; border-radius: 2px; min-height: 44px"><svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 1h18M0 6h18M0 11h12"></path></svg><span class="mc-menu-t">Menu</span></button>
@@ -224,13 +246,35 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 <a href="reserver.html" onClick="{{ openBook }}" class="mc-btn mc-gold mc-top-book" style="margin-left: 8px; background: #B8925A; color: #161412; text-decoration: none; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; padding: 14px 20px; border-radius: 2px">Réserver</a>
 </div>
 </div>
-<header class="mc-band" style="background: #161412; color: #F4EFE7; padding: 128px clamp(20px, 5vw, 72px) 44px">
+<header class="mc-band" style="background: #161412; color: #F4EFE7; padding: 128px clamp(20px, 5vw, 72px) 18px">
 <div style="max-width: 1320px; margin: 0 auto">
 <p style="margin: 0 0 12px; color: #D9BC8A; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase">Location</p>
 <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(38px, 6vw, 68px); line-height: 1.02">La récupération, chez vous.</h1>
 <p style="margin: 14px 0 0; max-width: 620px; color: #CFC7BB">Bottes de compression, pistolet de massage, masques chauffants (le blanc fait aussi froid). Toute la semaine, pour tous.</p>
 </div>
 </header>
+<!-- 4. LA TABLE EN 3D -->
+<section id="vitrine" aria-label="Le matériel en 3D" style="scroll-margin-top: 70px; background: #161412; color: #F4EFE7; padding: 0 0 clamp(36px, 6vw, 72px)">
+<div class="mc-vtabs" role="group" aria-label="Choisir un pack">
+<template data-for="vtabs" data-as="v">
+<button type="button" aria-pressed="{{ v.pressed }}" onClick="{{ v.pick }}" class="mc-vtab"><span class="mc-vname">{{ v.name }}</span><span class="mc-vprice">{{ v.price }} €</span></button>
+</template>
+</div>
+<div class="mc-vstage">
+<div class="mc-vphoto"><img src="table-tel.jpg" width="900" height="1070" alt="Le matériel de location posé sur une table en marbre noir : pistolet de massage, masseur nuque, deux masques yeux et bottes de compression">
+<template data-if="voir3d"><iframe src="table.html" data-pret="{{ pret3d }}" title="La table de location en 3D : touchez un objet pour le découvrir"></iframe></template>
+</div>
+</div>
+<div class="mc-vbar">
+<div style="flex: 1 1 260px">
+<p style="margin: 0; color: #D9BC8A; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">{{ vit.name }}</p>
+<p style="margin: 4px 0 2px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 52px; line-height: 1">{{ vit.price }} €</span><span style="color: #CFC7BB; font-size: 13px">semaine ou week-end · caution {{ vit.caution }} €</span></p>
+<p style="margin: 0; color: #CFC7BB; font-size: 13px">{{ vit.itemsLine }}</p>
+<p style="margin: 6px 0 0; color: #D9BC8A; font-size: 12px">Selon disponibilité.</p>
+</div>
+<a href="reserver.html" onClick="{{ vit.book }}" class="mc-btn mc-gold mc-vbook">Réserver ce pack</a>
+</div>
+</section>
 <!-- 5. LOCATION -->
 <section id="location" style="background: #FAF7F2; padding: clamp(80px, 10vw, 140px) clamp(20px, 5vw, 72px)">
 <div style="max-width: 1320px; margin: 0 auto">
@@ -253,8 +297,8 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 <div class="mc-swipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; align-items: stretch">
 <template data-for="packs" data-as="k">
 <article class="mc-card" style="background: {{ k.bg }}; color: {{ k.fg }}; border: 1px solid {{ k.line }}; border-radius: 2px; overflow: hidden; display: flex; flex-direction: column; position: relative">
-<div class="mc-zoom" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #F2ECE2">
-<template data-if="k.hasImg"><img src="{{ k.img }}" alt="{{ k.name }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></template>
+<div class="mc-zoom" style="position: relative; aspect-ratio: 830 / 718; overflow: hidden; background: #F5F1EA">
+<template data-if="k.hasImg"><img src="{{ k.img }}" alt="{{ k.name }} : le matériel du pack" loading="lazy" width="830" height="718" style="width: 100%; height: 100%; object-fit: cover; display: block"></template>
 <template data-if="k.noImg"><div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, #2E2A26, #161412)"><img loading="lazy" src="971402409cc9c9b9c854e4bae04f466d.png" alt="" aria-hidden="true" style="height: 72px; width: auto; opacity: 0.9"></div></template>
 <template data-if="k.star"><span style="position: absolute; top: 14px; left: 14px; background: #B8925A; color: #161412; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; padding: 6px 10px">Le plus avantageux · −15 €</span></template>
 </div>
@@ -262,8 +306,9 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 <p style="margin: 0; color: {{ k.accent }}; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">{{ k.tag }}</p>
 <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 34px; line-height: 1.05">{{ k.name }}</h3>
 <p style="margin: 0; color: {{ k.muted }}; font-size: 14px">{{ k.text }}</p>
+<a href="#vitrine" onClick="{{ k.voir }}" style="align-self: flex-start; color: {{ k.accent }}; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 1px solid #B8925A; padding: 6px 0">Voir sur la table 3D ↑</a>
 <ul style="margin: 4px 0 0; padding: 0; list-style: none; flex: 1">
-<template data-for="k.items" data-as="it"><li style="display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid {{ k.line }}; font-size: 14px"><span aria-hidden="true" style="color: #B8925A">—</span>{{ it.t }}</li></template>
+<template data-for="k.dets" data-as="it"><li style="display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid {{ k.line }}"><span aria-hidden="true" style="color: #B8925A; line-height: 1.5">—</span><span><span style="display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.15">{{ it.n }}{{ it.mark }}</span><span style="display: block; margin-top: 3px; font-size: 12.5px; color: {{ k.muted }}">{{ it.s }}</span><span style="display: block; margin-top: 3px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 16px; color: {{ k.accent }}">{{ it.p }}</span></span></li></template>
 </ul>
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-top: 1px solid {{ k.line }}; padding-top: 14px">
 <span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 46px; line-height: 1">{{ k.price }} €</span><template data-if="k.hasUnit"> <span style="color: {{ k.muted }}; font-size: 13px; text-decoration: line-through">{{ k.unit }} €</span></template><br><span style="color: {{ k.muted }}; font-size: 12px">{{ k.unitNote }}caution {{ k.caution }} €</span></span>
@@ -288,7 +333,7 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 </div>
 </div>
 
-<p style="margin: 16px 0 0; color: #4A443D; font-size: 13px">Usage personnel. Bottes de compression : lisez la notice et, en cas de doute (circulation, grossesse, cœur), demandez l’avis de votre médecin. <a href="infos.html#location">Conditions de location</a></p>
+<p style="margin: 16px 0 0; color: #4A443D; font-size: 13px">Matériel désinfecté · remis en main propre · démonstration incluse. Usage personnel.<br><em style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px">* Bottes de compression déconseillées en cas de grossesse, phlébite ou thrombose, insuffisance cardiaque, plaie ou infection aux jambes. Dans le doute, demandez l’avis de votre médecin.</em> <a href="infos.html#location">Conditions de location</a></p>
 </div>
 </section>
 <!-- 12. FOOTER -->
@@ -368,13 +413,25 @@ class Component extends DCLogic {
       giftF: '', giftManque: false, giftTo: '', giftMsg: '',
       kind: 'full', lieu: 'place', pers: 1, opts: { jolt: false, pad: false, ventouses: false },
       locItem: 'total', locDuree: 'semaine', remise: 'place', avecSeance: false, sent: false,
-      chosen: false, cPrenom: '', cTel: '', cVille: '', cCreneaux: ''
+      chosen: false, cPrenom: '', cTel: '', cVille: '', cCreneaux: '',
+      vitrine: '', pret3d: 'non', voir3d: !(navigator.connection && (navigator.connection.saveData || /2g|3g/.test(navigator.connection.effectiveType || '')))
     };
     Object.assign(this.state, mcChoixGardes(this.state));
     const vers = mcLire('mc_vers');
     if (vers && vers.page === MC_PAGE) { Object.assign(this.state, vers.st); try { window.sessionStorage.removeItem('mc_vers'); } catch (e) {} }
   }
+  vitrinePack() { const s = this.state; return s.vitrine || (s.chosen && s.kind === 'location' ? s.locItem : 'detente'); }
+  envoyerVitrine() { const f = document.querySelector('#vitrine iframe'); if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'mc-vitrine', pack: this.vitrinePack() }, '*'); }
+  componentDidUpdate() { this.envoyerVitrine(); }
   componentDidMount() {
+    this.onVitrine = (e) => {
+      const f = document.querySelector('#vitrine iframe'), m = e.data;
+      if (!f || e.source !== f.contentWindow || !m) return;
+      if (m.type === 'mc-pret') this.envoyerVitrine();
+      if (m.type === 'mc-complet') this.setState({ pret3d: 'oui' });
+      if (m.type === 'mc-pack' && ['detente', 'jambes', 'total'].indexOf(m.pack) >= 0 && m.pack !== this.vitrinePack()) this.setState({ vitrine: m.pack });
+    };
+    window.addEventListener('message', this.onVitrine);
     this.tHero = setInterval(() => this.setState((s) => ({ hero: (s.hero + 1) % 5 })), 5500);
     this.onHash = () => { try { const h = (window.location.hash || '').slice(1); if (['basic', 'full', 'ultimate'].indexOf(h) >= 0) { this.setState({ formule: h, kind: h, chosen: true }); setTimeout(() => { const el = document.getElementById('seances'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 320); } } catch (e) {} };
     window.addEventListener('hashchange', this.onHash); this.onHash();
@@ -384,6 +441,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     clearInterval(this.tHero);
+    window.removeEventListener('message', this.onVitrine);
     window.removeEventListener('hashchange', this.onHash);
   }
   renderVals() {
@@ -414,9 +472,9 @@ class Component extends DCLogic {
       weekend: { label: 'Week-end', sub: 'Du vendredi au lundi', per: 'Vendredi → lundi' }
     };
     const PACKS = [
-      { k: 'detente', tag: 'Tête, nuque, dos', name: 'Pack Détente', text: 'Pour couper le soir, après les écrans, le volant ou une journée chargée.', items: ['Masque au choix : blanc (chaud et froid) ou noir (massage et chaleur)', 'Masseur de nuque', 'Pistolet de massage chaud et froid Renpho'], img: '', p: { semaine: 40, weekend: 40 }, caution: 100 },
-      { k: 'jambes', tag: 'Jambes lourdes, sport', name: 'Pack Jambes légères', text: 'Avant un match, après une longue journée debout ou un week-end de compétition.', items: ['Bottes de compression Jolt', 'Pad froid', 'Masque au choix : blanc (chaud et froid) ou noir (massage et chaleur)'], img: P.jolt, p: { semaine: 50, weekend: 50 }, caution: 150 },
-      { k: 'total', tag: 'Tout le matériel', name: 'Pack Total', text: 'Les deux packs réunis : la récupération complète, de la tête aux pieds.', items: ['Bottes de compression Jolt et pad froid', 'Pistolet de massage Renpho', 'Masseur de nuque', 'Les deux masques : blanc (chaud et froid) et noir (massage et chaleur)'], img: '', p: { semaine: 75, weekend: 75 }, unit: 90, caution: 250, star: true }
+      { k: 'detente', tag: 'Tête, nuque, dos', name: 'Pack Détente', text: 'Le soir, laissez la tension retomber.', items: ['Masseur nuque et épaules', 'Pistolet Renpho Thermacool', 'Deux masques yeux (noir et blanc)'], det: [{ n: 'Masseur nuque et épaules', s: 'Billes shiatsu rotatives · chaleur · intensité réglable', p: 'Les tensions se relâchent, comme entre des mains.' }, { n: 'Pistolet Renpho Thermacool', s: '5 vitesses · 5 embouts · tête chaude ou froide', p: 'Muscles dénoués en quelques minutes.' }, { n: 'Deux masques pour les yeux', s: 'Noir : chaleur + compression d’air · Blanc : chaud ou froid', p: 'Yeux reposés, une vraie pause loin des écrans.' }], img: 'pack-detente.jpg', p: { semaine: 40, weekend: 40 }, caution: 100 },
+      { k: 'jambes', tag: 'Jambes lourdes', name: 'Pack Jambes légères', text: 'Après une journée debout, on souffle.', items: ['Bottes de compression Jolt', 'Pads froids Jolt', 'Deux masques yeux (noir et blanc)'], det: [{ n: 'Bottes de compression Jolt', s: '6 chambres d’air par jambe · 6 programmes · pression réglable', p: 'Jambes légères après l’effort ou une journée debout.', star: true }, { n: 'Pads froids Jolt', s: 'Se glissent dans les bottes : froid + compression', p: 'Un vrai coup de frais après le sport ou la chaleur.' }, { n: 'Deux masques pour les yeux', s: 'Noir : chaleur + compression d’air · Blanc : chaud ou froid', p: 'Yeux reposés, une vraie pause loin des écrans.' }], img: 'pack-jambes.jpg', p: { semaine: 50, weekend: 50 }, caution: 150 },
+      { k: 'total', tag: 'Le pack complet', name: 'L’Intégral', text: 'Votre rituel de récupération à la maison.', items: ['Bottes de compression et pads froids Jolt', 'Masseur nuque et épaules', 'Pistolet Renpho Thermacool', 'Deux masques yeux (noir et blanc)'], det: [{ n: 'Bottes de compression Jolt', s: '6 chambres d’air par jambe · 6 programmes · pression réglable', p: 'Jambes légères après l’effort ou une journée debout.', star: true }, { n: 'Pads froids Jolt', s: 'Se glissent dans les bottes : froid + compression', p: 'Un vrai coup de frais après le sport ou la chaleur.' }, { n: 'Masseur nuque et épaules', s: 'Billes shiatsu rotatives · chaleur · intensité réglable', p: 'Les tensions se relâchent, comme entre des mains.' }, { n: 'Pistolet Renpho Thermacool', s: '5 vitesses · 5 embouts · tête chaude ou froide', p: 'Muscles dénoués en quelques minutes.' }, { n: 'Deux masques pour les yeux', s: 'Noir : chaleur + compression d’air · Blanc : chaud ou froid', p: 'Yeux reposés, une vraie pause loin des écrans.' }], img: 'pack-integral.jpg', p: { semaine: 75, weekend: 75 }, unit: 90, caution: 250, star: true }
     ];
     const packBy = (k) => PACKS.find((x) => x.k === k) || PACKS[2];
     const lieuData = [{ k: 'place', name: 'Sur place', fee: 0 }, { k: 'd15', name: 'Chez moi ≤ 15 km', fee: 5 }, { k: 'd25', name: 'Chez moi 15-25 km', fee: 10 }, { k: 'loin', name: 'Plus de 25 km (sur demande)', fee: 0, surDemande: true }];
@@ -430,10 +488,9 @@ class Component extends DCLogic {
         { label: 'Les bienfaits', sub: 'Ce que le cupping apporte', href: 'index.html#essentiel', st: {} },
         { label: 'Réserver ma séance', sub: 'Prix calculé en direct', href: 'reserver.html', st: {} } ] },
       { k: 'location', label: 'Location', hint: 'Toute la semaine', items: [
-        { label: 'Pack Détente', sub: 'Masque, nuque, pistolet', href: 'location.html', st: { kind: 'location', locItem: 'detente', chosen: true } },
-        { label: 'Pack Jambes légères', sub: 'Bottes Jolt, pad froid, masque', href: 'location.html', st: { kind: 'location', locItem: 'jambes', chosen: true } },
-        { label: 'Pack Total', sub: 'Tout le matériel', href: 'location.html', st: { kind: 'location', locItem: 'total', chosen: true } },
-        { label: 'Week-end', sub: 'Du vendredi au lundi', href: 'location.html', st: { duree: 'weekend', locDuree: 'weekend' } } ] },
+        { label: 'Pack Détente', sub: 'Nuque, pistolet, 2 masques', href: 'location.html', st: { kind: 'location', locItem: 'detente', chosen: true } },
+        { label: 'Pack Jambes légères', sub: 'Bottes, pads froids, 2 masques', href: 'location.html', st: { kind: 'location', locItem: 'jambes', chosen: true } },
+        { label: 'L’Intégral', sub: 'Le pack complet', href: 'location.html', st: { kind: 'location', locItem: 'total', chosen: true } } ] },
       { k: 'offrir', label: 'Offrir', hint: 'Cadeaux', items: [
         { label: 'Carte cadeau', sub: 'Basic, Full ou Ultimate', href: 'offrir.html', st: {} } ] },
       { k: 'pros', label: 'Sportifs pros', hint: 'Ils me font confiance', items: [
@@ -525,10 +582,11 @@ class Component extends DCLogic {
     const packs = PACKS.map((x) => ({ ...x, itemsLine: x.items.join(' · '), hasImg: !!x.img, noImg: !x.img, star: !!x.star, plain: !x.star,
       bg: x.star ? '#161412' : '#FFFFFF', fg: x.star ? '#FFFFFF' : '#161412', line: x.star ? 'rgba(255,255,255,0.14)' : '#E3D9CA',
       muted: x.star ? '#D9D2C7' : '#4A443D', accent: x.star ? '#E9D9B8' : '#7E5F2E',
-      items: x.items.map((it) => ({ t: it })), price: x.p[curDuree], per: DUREES[curDuree].per, hasUnit: !!x.unit, unit: x.unit || '', unitNote: x.unit ? 'Détente + Jambes séparés : ' + x.unit + ' € · ' : '',
-      book: () => this.setState({ kind: 'location', locItem: x.k, locDuree: curDuree, chosen: true }) }));
+      items: x.items.map((it) => ({ t: it })), dets: (x.det || []).map((d) => ({ ...d, mark: d.star ? '*' : '' })), price: x.p[curDuree], per: DUREES[curDuree].per, hasUnit: !!x.unit, unit: x.unit || '', unitNote: x.unit ? 'Détente + Jambes séparés : ' + x.unit + ' € · ' : '',
+      book: () => this.setState({ kind: 'location', locItem: x.k, locDuree: curDuree, chosen: true }),
+      voir: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ vitrine: x.k }); const el = document.getElementById('vitrine'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }));
     const locSteps = [
-      { n: '01', t: 'Vous réservez', d: 'Un pack, pour la semaine ou le week-end.' },
+      { n: '01', t: 'Vous réservez', d: 'Un pack, pour la semaine ou le week-end, selon disponibilité.' },
       { n: '02', t: 'Je vous le remets', d: 'Désinfecté, chargé, avec une démonstration.' },
       { n: '03', t: 'Vous en profitez', d: 'Un QR code sur chaque appareil renvoie à sa vidéo.' },
       { n: '04', t: 'Je le récupère', d: 'Photos à la remise et au retour. Caution libérée, sauf dommage dû à une faute ou à une négligence.' }
@@ -720,6 +778,9 @@ class Component extends DCLogic {
       stars: ATH.map((x, i) => ({ ...x, i })).filter((x) => x.star).map((x) => ({ hasVid: (x.gallery || []).some((g) => g.vid), name: x.name, status: x.status, hasRec: !!x.record, record: x.record || '', title: x.title || '', img: x.gallery[0].src, alt: x.gallery[0].alt, pos: x.gallery[0].pos, see: () => { const st = { athlete: x.i, athImg: 1 }; mcVers('a-propos.html', st); this.setState(st); } })),
       formules, options,
       storySteps, prevStep: () => this.setState({ story: (s.story + 3) % 4 }), nextStep: () => this.setState({ story: (s.story + 1) % 4 }), storyNum: '0' + (s.story + 1),
+      voir3d: s.voir3d, pret3d: s.pret3d,
+      vtabs: packs.map((x) => ({ name: x.name.replace('Pack ', ''), price: x.price, pressed: x.k === this.vitrinePack() ? 'true' : 'false', pick: () => this.setState({ vitrine: x.k }) })),
+      vit: packs.find((x) => x.k === this.vitrinePack()) || packs[0],
       durees, dureeNote, packs, locSteps,
       bookDetente: () => this.setState({ kind: 'location', locItem: 'detente', locDuree: curDuree, chosen: true }),
       praticienImg: B + '7e91f402d214dc5810431761c1e13baf.jpg',
