@@ -274,7 +274,7 @@ header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:
 </template>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px">
-<a href="https://share.google/HS4arzEwljS8IghdW" class="mc-btn mc-ink" style="background: #161412; color: #FFFFFF; text-decoration: none; padding: 15px 22px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 2px">Voir les avis sur Google</a>
+<a href="https://maps.google.com/?cid=7995668365786203002" class="mc-btn mc-ink" style="background: #161412; color: #FFFFFF; text-decoration: none; padding: 15px 22px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 2px">Voir les avis sur Google</a>
 <a href="reserver.html" onClick="{{ closeReviews }}" class="mc-btn mc-ghost" style="color: #161412; text-decoration: none; border: 1px solid #161412; padding: 14px 22px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 2px">Réserver ma séance</a>
 </div>
 </div>
@@ -417,7 +417,7 @@ header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a href="https://share.google/HS4arzEwljS8IghdW" class="mc-btn mc-ink" style="background: #161412; color: #FFFFFF; text-decoration: none; padding: 15px 22px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 2px">Voir les 31 avis sur Google</a>
+<a href="https://maps.google.com/?cid=7995668365786203002" class="mc-btn mc-ink" style="background: #161412; color: #FFFFFF; text-decoration: none; padding: 15px 22px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 2px">Voir les 31 avis sur Google</a>
 <a href="https://g.page/r/CXrDgwwEUvZuEAE/review" class="mc-btn mc-ghost" style="color: #161412; text-decoration: none; border: 1px solid #161412; padding: 14px 22px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 2px">Laisser un avis</a>
 </div>
 </div>
@@ -596,7 +596,7 @@ class Component extends DCLogic {
     const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
     const mode = (this.props.heroMode && this.props.heroMode !== 'auto') ? this.props.heroMode : s.autoMode;
     const REELS = {
-      fhd: { src: B + 'video-accueil-domicile.mp4', poster: B + 'poster-accueil.jpg', alt: 'J’arrive chez le client avec le matériel, puis la séance : massage, bottes Jolt, pistolet, ventouses' }
+      fhd: { src: B + (window.innerWidth < 900 ? 'video-accueil-domicile-tel.mp4' : 'video-accueil-domicile.mp4'), poster: B + 'poster-accueil.jpg', alt: 'J’arrive chez le client avec le matériel, puis la séance : massage, bottes Jolt, pistolet, ventouses' }
     };
     const reel = s.vidPret ? REELS.fhd : { ...REELS.fhd, src: '' };
 
