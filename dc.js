@@ -77,7 +77,18 @@
       el.a[name] = val;
     }
     kids(tag === 'template' ? node.content : node, scope, el.c);
+    norm(el.c);
     out.push(el);
+  }
+  /* fusionne les textes voisins et retire les textes vides : la page pré-affichée (lisible par Google) garde ainsi la même structure */
+  function norm(arr) {
+    for (var i = arr.length - 1; i >= 0; i--) {
+      var n = arr[i];
+      if (n.t !== '#text') continue;
+      if (n.v === '') { arr.splice(i, 1); continue; }
+      if (i > 0 && arr[i - 1].t === '#text') { arr[i - 1] = { t: '#text', v: arr[i - 1].v + n.v }; arr.splice(i, 1); }
+    }
+    return arr;
   }
   function kids(parent, scope, out) {
     for (var n = parent.firstChild; n; n = n.nextSibling) build(n, scope, out);
@@ -157,6 +168,7 @@
     var vals = comp.renderVals() || {};
     var out = [], refs = [];
     kids(tplRoot, vals, out);
+    norm(out);
     patchKids(root, out, refs);
     for (var i = 0; i < refs.length; i++) { try { refs[i][1](refs[i][0]); } catch (e) {} }
     if (!mounted) {
