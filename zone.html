@@ -314,9 +314,9 @@ header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:
 <p style="margin: 0 0 8px; color: #7E5F2E; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase">Avis clients</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1">Ce sont eux qui en parlent le mieux.</h2>
 </div>
-<p style="margin: 0; display: flex; align-items: center; gap: 12px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 48px; line-height: 1">5/5</span><span><span aria-hidden="true" style="color: #B8925A; letter-spacing: 3px">★★★★★</span><br><span style="font-size: 14px">31 avis Google</span></span></p>
+<p style="margin: 0; display: flex; align-items: center; gap: 12px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 48px; line-height: 1">5/5</span><span><span aria-hidden="true" style="color: #B8925A; letter-spacing: 3px">★★★★★</span><br><span style="font-size: 14px">33 avis Google</span></span></p>
 </div>
-<p style="margin: 0 0 20px; color: #4A443D; font-size: 14px">Une sélection de 20 avis sur 31, publiés sur ma fiche Google.</p>
+<p style="margin: 0 0 20px; color: #4A443D; font-size: 14px">Une sélection de 24 avis sur 33, publiés sur ma fiche Google.</p>
 <div style="columns: 3 300px; column-gap: 18px">
 <template data-for="allReviews" data-as="r">
 <figure style="margin: 0 0 18px; break-inside: avoid; background: #FFFFFF; border: 1px solid #E3D9CA; padding: 24px; border-radius: 2px">
@@ -446,7 +446,7 @@ class Component extends DCLogic {
       autoMode: 'fhd',
       seed: Math.floor(Math.random() * 5),
       hero: 0, menu: false, group: '', bookOpen: false, copied: false, reviewsOpen: false, athlete: 0, athImg: 0,
-      order: (() => { const a = Array.from({ length: 20 }, (_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; })(),
+      order: (() => { const a = Array.from({ length: 24 }, (_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; })(),
       formule: (() => { try { const h = (window.location.hash || '').slice(1); return ['basic', 'full', 'ultimate'].indexOf(h) >= 0 ? h : 'full'; } catch (e) { return 'full'; } })(),
       story: 0, duree: 'semaine', collab: -1, ville: '', faq: -1,
       giftF: '', giftManque: false, giftTo: '', giftMsg: '',
@@ -522,7 +522,7 @@ class Component extends DCLogic {
         { label: 'Carte cadeau', sub: 'Basic, Full ou Ultimate', href: 'offrir.html', st: {} } ] },
       { k: 'pros', label: 'Sportifs pros', hint: 'Ils me font confiance', items: [
         { label: 'Les pros', sub: 'Football, boxe', href: 'a-propos.html#confiance', st: {} },
-        { label: 'Tous les avis', sub: '5/5 · 31 avis Google', href: 'a-propos.html#avis', st: { reviewsOpen: true } } ] },
+        { label: 'Tous les avis', sub: '5/5 · 33 avis Google', href: 'a-propos.html#avis', st: { reviewsOpen: true } } ] },
       { k: 'partenaires', label: 'Partenariats', hint: 'Clubs et entreprises', items: [
         { label: 'Clubs de sport', sub: 'Séances et récup sur place', href: 'partenariats.html', st: {} },
         { label: 'Entreprises', sub: 'Une vraie pause pour vos équipes', href: 'partenariats.html#entreprises', st: {} },
@@ -572,7 +572,11 @@ class Component extends DCLogic {
       { text: 'Expérience au top… travail sérieux, prend le temps de bien expliquer la séance et chaque mouvement.', name: 'Evan C.', when: 'mai' },
       { text: 'J’ai passé un excellent moment de détente, massage complet du dos, Monsieur Cupping très à l’écoute j’ai l’impression d’avoir perdu 10 kg et 10 ans d’âge…', name: 'Hakim M.', when: 'octobre' },
       { text: 'Expérience au TOP. N’hésitez pas franchement ça décontracte à fond. Et en plus de ça, Monsieur Cupping et une Bonne personne, Sérieux et surtout professionnel. Je recommande à 100 %', name: 'Maxence D.', when: 'juillet' },
-      { text: 'Super gentil, sérieux, à l’écoute, il prend le temps. Une séance qui m’a fait un grand bien, je recommande fortement.', name: 'Jordan K.', when: 'juillet' }
+      { text: 'Super gentil, sérieux, à l’écoute, il prend le temps. Une séance qui m’a fait un grand bien, je recommande fortement.', name: 'Jordan K.', when: 'juillet' },
+      { text: 'Bonjour je vous partage mon avis d’aujourd’hui qui a était une expérience exceptionnelle à recommander !!!', name: 'Enzo S.', when: 'novembre' },
+      { text: 'Séance vraiment au top je recommande 🤲 Très à l’écoute séance qui fait du bien', name: 'chinoi59musik', when: 'novembre' },
+      { text: 'Expérience vraiment relaxante, je conseille à tout le monde !', name: 'Max K.', when: 'décembre' },
+      { text: 'Allez y les yeux fermés! Très bonne expérience, des biens faits remarquables et un humain au top! Encore merci', name: 'Luka B.', when: 'décembre' }
     ].map((r) => ({ ...r, initial: r.name.charAt(0) }));
     const ordered = s.order.map((i) => REVIEWS[i]);
     const topReviews = ordered.slice(0, 3);
