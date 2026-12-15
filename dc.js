@@ -169,8 +169,10 @@
     var out = [], refs = [];
     kids(tplRoot, vals, out);
     norm(out);
+    var before = dlg ? null : remember(document.activeElement !== document.body ? document.activeElement : lastPress);
     patchKids(root, out, refs);
     for (var i = 0; i < refs.length; i++) { try { refs[i][1](refs[i][0]); } catch (e) {} }
+    focusDialog(before);
     if (!mounted) {
       mounted = true;
       if (comp.componentDidMount) comp.componentDidMount();
@@ -180,6 +182,60 @@
       }
     } else if (comp.componentDidUpdate) comp.componentDidUpdate();
   }
+  /* Dialogues (menu, réservation, avis) : focus dedans à l'ouverture, Tab reste dedans, retour au bouton d'ouverture à la fermeture */
+  var dlg = null, opener = null, openerSig = null;
+  /* le moteur peut recréer le bouton pendant que le dialogue est ouvert : on le retrouve par sa signature */
+  function sig(el) { return el.tagName + '|' + (el.getAttribute('href') || '') + '|' + (el.getAttribute('aria-label') || '') + '|' + (el.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function sameAs(s) {
+    var c = root.querySelectorAll(s.tag), n = 0;
+    for (var i = 0; i < c.length; i++) if (sig(c[i]) === s.sig) { if (n === s.n) return c[i]; n++; }
+    return null;
+  }
+  function remember(el) {
+    if (!el || !root || !root.contains(el)) return null;
+    var s = { tag: el.tagName.toLowerCase(), sig: sig(el), n: 0 }, c = root.querySelectorAll(s.tag);
+    for (var i = 0; i < c.length && c[i] !== el; i++) if (sig(c[i]) === s.sig) s.n++;
+    return s;
+  }
+  var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  function topDialog() {
+    var ds = root ? root.querySelectorAll('[role="dialog"][aria-modal="true"]') : [];
+    return ds.length ? ds[ds.length - 1] : null;
+  }
+  function focusDialog(before) {
+    var d = topDialog(), a = document.activeElement;
+    if (d && !dlg) { openerSig = before; opener = null; }
+    if (d && !d.contains(a)) {
+      if (!d.hasAttribute('tabindex')) { d.setAttribute('tabindex', '-1'); d.setAttribute('data-dc-focus', ''); }
+      try { d.focus({ preventScroll: true }); } catch (e) {}
+    }
+    var olds = root ? root.querySelectorAll('[data-dc-focus]') : [];
+    for (var i = 0; i < olds.length; i++) if (olds[i] !== d) { olds[i].removeAttribute('tabindex'); olds[i].removeAttribute('data-dc-focus'); }
+    if (!d && dlg) {
+      var back = opener && opener.isConnected ? opener : (openerSig ? sameAs(openerSig) : null);
+      if (back && back.focus) { try { back.focus({ preventScroll: true }); } catch (e) {} }
+      opener = null; openerSig = null;
+    }
+    dlg = d;
+  }
+  /* Safari ne donne pas le focus aux liens et boutons cliqués : on retient le dernier élément touché */
+  var lastPress = null;
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(FOCUSABLE) : null;
+    if (t && !(dlg && dlg.contains(t))) lastPress = t;
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var d = topDialog();
+    if (!d) return;
+    var all = d.querySelectorAll(FOCUSABLE), list = [];
+    for (var i = 0; i < all.length; i++) if (all[i].offsetWidth || all[i].offsetHeight || all[i].getClientRects().length) list.push(all[i]);
+    if (!list.length) { e.preventDefault(); return; }
+    var first = list[0], last = list[list.length - 1], a = document.activeElement;
+    if (e.shiftKey && (a === first || a === d || !d.contains(a))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (a === last || !d.contains(a))) { e.preventDefault(); first.focus(); }
+  });
+
   function schedule() {
     if (queued || !mounted) return;
     queued = true;
@@ -187,6 +243,7 @@
   }
 
   window.addEventListener('DOMContentLoaded', function () {
+    try { var st = document.createElement('style'); st.textContent = '[data-dc-focus]:focus{outline:none}'; document.head.appendChild(st); } catch (e) {}
     tplRoot = document.getElementById('dc-tpl').content;
     root = document.getElementById('dc-root');
     /* eslint-disable no-undef */

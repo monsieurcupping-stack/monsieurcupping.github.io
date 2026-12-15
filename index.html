@@ -28,6 +28,7 @@
 <meta name="description" content="Massage, hijama sèche (cupping) et récupération à domicile pour hommes, jusqu’à 25 km autour de Noyelles-Godault. Location de matériel. 5/5 sur Google.">
 <link rel="canonical" href="https://monsieurcupping.fr/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://monsieurcupping.fr/">
 <meta property="og:title" content="Monsieur Cupping · Massage et cupping à domicile, Noyelles-Godault">
 <meta property="og:description" content="Massage, hijama sèche (cupping) et récupération à domicile pour hommes, jusqu’à 25 km autour de Noyelles-Godault. Location de matériel. 5/5 sur Google.">
 <meta property="og:image" content="https://monsieurcupping.fr/3785d6cefe060b73457ff3d0f744ca60.jpg">
@@ -216,7 +217,7 @@ header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,20,18,0.55) 0%, rgba(22,20,18,0) 28%, rgba(22,20,18,0.3) 50%, rgba(22,20,18,0.9) 100%)"></div>
 
 <div class="mc-reel">
-<video src="" poster="poster-accueil.jpg" autoplay="" muted="" loop="" playsinline="" aria-label="J’arrive chez le client avec le matériel, puis la séance : massage, bottes Jolt, pistolet, ventouses" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<video poster="poster-accueil.jpg" autoplay="" muted="" loop="" playsinline="" aria-label="J’arrive chez le client avec le matériel, puis la séance : massage, bottes Jolt, pistolet, ventouses" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,20,18,0.25) 0%, rgba(22,20,18,0) 25%, rgba(22,20,18,0) 55%, rgba(22,20,18,0.75) 100%)"></div>
 </div>
 
@@ -662,7 +663,7 @@ header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,20,18,0.55) 0%, rgba(22,20,18,0) 28%, rgba(22,20,18,0.3) 50%, rgba(22,20,18,0.9) 100%)"></div>
 <template data-if="showReel">
 <div class="mc-reel">
-<video ref="{{ vidRef }}" src="{{ reel.src }}" poster="{{ reel.poster }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="{{ reel.alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<video ref="{{ vidRef }}" src="{{ reel.src }}" poster="{{ reel.poster }}" onError="{{ vidErreur }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="{{ reel.alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,20,18,0.25) 0%, rgba(22,20,18,0) 25%, rgba(22,20,18,0) 55%, rgba(22,20,18,0.75) 100%)"></div>
 </div>
 </template>
@@ -929,7 +930,7 @@ class Component extends DCLogic {
     if (vers && vers.page === MC_PAGE) { Object.assign(this.state, vers.st); try { window.sessionStorage.removeItem('mc_vers'); } catch (e) {} }
   }
   componentDidMount() {
-    this.vidGo = () => { try { const c = navigator.connection; if (c && c.saveData) return; } catch (e) {} setTimeout(() => this.setState({ vidPret: true }), 300); };
+    this.vidGo = () => { try { const c = navigator.connection; if (c && c.saveData) return; if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {} setTimeout(() => this.setState({ vidPret: true }), 300); };
     if (document.readyState === 'complete') this.vidGo(); else window.addEventListener('load', this.vidGo, { once: true });
     this.onEsc = (e) => { if (e.key === 'Escape' && (this.state.menu || this.state.bookOpen || this.state.reviewsOpen)) this.setState({ menu: false, bookOpen: false, reviewsOpen: false }); }; window.addEventListener('keydown', this.onEsc);
     this.tHero = setInterval(() => this.setState((s) => ({ hero: (s.hero + 1) % 5 })), 5500);
@@ -957,7 +958,7 @@ class Component extends DCLogic {
     const REELS = {
       fhd: { src: B + (window.innerWidth < 900 ? 'video-accueil-domicile-tel.mp4' : 'video-accueil-domicile.mp4'), poster: B + 'poster-accueil.jpg', alt: 'J’arrive chez le client avec le matériel, puis la séance : massage, bottes Jolt, pistolet, ventouses' }
     };
-    const reel = s.vidPret ? REELS.fhd : { ...REELS.fhd, src: '' };
+    const reel = s.vidPret && !s.vidErr ? REELS.fhd : { ...REELS.fhd, src: null };
 
     // ---------- Prix ----------
     const SEANCES = { basic: { name: 'Basic', p: [35, 35] }, full: { name: 'Full', p: [45, 40] }, ultimate: { name: 'Ultimate', p: [55, 50] } };
@@ -1264,14 +1265,15 @@ class Component extends DCLogic {
         el._mcObs = new IntersectionObserver((es) => es.forEach((e) => { el._mcVis = e.isIntersecting; if (e.isIntersecting) load(); else if (el.pause) el.pause(); }), { rootMargin: '300px 0px' });
         el._mcObs.observe(el);
       },
-      vidRef: (el) => { if (el) { el.muted = true; const pr = el.play && el.play(); if (pr && pr.catch) pr.catch(() => {}); } },
+      vidRef: (el) => { if (!el) return; el.muted = true; if (!el.getAttribute('src')) { if (el.error && el.load) el.load(); return; } const pr = el.play && el.play(); if (pr && pr.catch) pr.catch(() => {}); },
+      vidErreur: () => { if (this.state.vidPret) this.setState({ vidErr: true }); },
       topReviews, allReviews: ordered, locReview: ordered[6], zoneReview: ordered[7], bookReview: ordered[8],
       reviewsOpen: s.reviewsOpen, openReviews: () => this.setState({ reviewsOpen: true }), closeReviews: () => this.setState({ reviewsOpen: false }),
       athletes,
       bookOpen: s.bookOpen, openBook: (e) => { if (e && e.preventDefault) e.preventDefault(); this._libelle = (e && e.currentTarget && e.currentTarget.textContent) || ''; this.setState({ bookSeance: /séance/i.test(this._libelle), bookOpen: true, menu: false, copied: false }); }, versForm: () => this.setState({ ...suivrePage(this._libelle || ''), bookOpen: false }), closeBook: () => this.setState({ bookOpen: false }),
       bookMsg, copyLabel: s.copied ? 'Copié ✓' : 'Copier',
       copyMsg: () => { mcCopier(bookMsg).then((ok) => { if (ok) this.setState({ copied: true }); }); },
-      showReel: !!reel, reel: reel || { src: '', poster: '', alt: '' },
+      showReel: !!reel, reel: reel || { src: null, poster: '', alt: '' },
       prevAthlete: () => this.setState({ athlete: (s.athlete + ATH.length - 1) % ATH.length, athImg: 0 }), nextAthlete: () => this.setState({ athlete: (s.athlete + 1) % ATH.length, athImg: 0 }),
       stars: ATH.map((x, i) => ({ ...x, i })).filter((x) => x.star).map((x) => ({ hasVid: (x.gallery || []).some((g) => g.vid), name: x.name, status: x.status, hasRec: !!x.record, record: x.record || '', title: x.title || '', img: x.gallery[0].src, alt: x.gallery[0].alt, pos: x.gallery[0].pos, see: () => { const st = { athlete: x.i, athImg: 1 }; mcVers('a-propos.html', st); this.setState(st); } })),
       formules, options,

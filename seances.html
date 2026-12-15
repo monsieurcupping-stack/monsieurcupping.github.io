@@ -93,6 +93,9 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 @media (max-width: 899px),(orientation: landscape) and (max-height: 500px){.mc-reel > div[aria-hidden]{background:linear-gradient(180deg,rgba(22,20,18,.4) 0%,rgba(22,20,18,.1) 20%,rgba(22,20,18,.4) 46%,rgba(22,20,18,.9) 100%)!important}}
 @media (orientation: landscape) and (max-height: 500px){.mc-mbar{display:none!important}footer{padding-bottom:0!important}header{height:auto!important;min-height:100vh!important}#accueil{position:relative!important;padding-top:96px!important}.mc-hero-copy .mc-h1{font-size:38px!important}}
 .mc-dot{height:24px!important;padding:8px 0!important;background-clip:content-box!important}
+/* Séances, petit écran : photo moins haute, onglets Basic / Full / Ultimate sur une ligne, zones tactiles de 48 px */
+@media (max-width: 600px){.mc-fpic{min-height:0!important;aspect-ratio:4/3}.mc-fbody{padding:22px 20px 26px!important}.mc-ftabs{gap:28px!important;margin-bottom:22px!important}.mc-ftab{min-height:48px;min-width:48px;font-size:26px!important;padding:8px 4px 10px!important}}
+@media (max-width: 420px){.mc-ftabs{justify-content:space-between;gap:4px!important}}
 </style>
 <script src="dc.js"></script>
 <style>
@@ -157,7 +160,7 @@ header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:
 
 
 <div class="mc-fade" style="display: flex; flex-wrap: wrap; background: #FAF7F2; border: 1px solid #E3D9CA">
-<div class="mc-zoom" style="flex: 1 1 440px; min-width: 0; position: relative; min-height: 600px; overflow: hidden; background: #F2ECE2">
+<div class="mc-zoom mc-fpic" style="flex: 1 1 440px; min-width: 0; position: relative; min-height: 600px; overflow: hidden; background: #F2ECE2">
 
 
 
@@ -166,17 +169,17 @@ header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:
 
 
 </div>
-<div style="flex: 1 1 440px; min-width: 0; padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column">
-<div role="tablist" aria-label="Formules" style="display: flex; gap: 30px; border-bottom: 1px solid #E3D9CA; margin-bottom: 30px">
+<div class="mc-fbody" style="flex: 1 1 440px; min-width: 0; padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column">
+<div role="tablist" aria-label="Formules" class="mc-ftabs" style="display: flex; gap: 30px; border-bottom: 1px solid #E3D9CA; margin-bottom: 30px">
 
 
-<button type="button" role="tab" aria-selected="false" class="mc-link" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #5A534B; background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 4px 0 12px">Basic</button>
+<button type="button" role="tab" aria-selected="false" class="mc-link mc-ftab" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #5A534B; background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 4px 0 12px">Basic</button>
 
-<button type="button" role="tab" aria-selected="true" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #161412; background: transparent; border: 0; border-bottom: 2px solid #B8925A; margin-bottom: -1px; padding: 4px 0 12px">Full</button>
+<button type="button" role="tab" aria-selected="true" class="mc-ftab" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #161412; background: transparent; border: 0; border-bottom: 2px solid #B8925A; margin-bottom: -1px; padding: 4px 0 12px">Full</button>
 
 
 
-<button type="button" role="tab" aria-selected="false" class="mc-link" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #5A534B; background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 4px 0 12px">Ultimate</button>
+<button type="button" role="tab" aria-selected="false" class="mc-link mc-ftab" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #5A534B; background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 4px 0 12px">Ultimate</button>
 
 </div>
 
@@ -274,13 +277,13 @@ header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:
 <div class="mc-step-vid" style="flex: 0 1 380px; min-width: 0; margin: 0 auto">
 <div style="position: relative; width: min(100%, 380px); aspect-ratio: 9 / 16; max-height: 76vh; margin: 0 auto; border-radius: 18px; overflow: hidden; background: #0E0D0C; border: 1px solid rgba(184,146,90,0.35)">
 
-<video src="video-etape-1-massage.mp4" poster="poster-etape-1.jpg" preload="auto" muted="" loop="" playsinline="" aria-label="Massage classique du dos" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity 0.45s ease"></video>
+<video poster="poster-etape-1.jpg" preload="auto" muted="" loop="" playsinline="" aria-label="Massage classique du dos" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity 0.45s ease"></video>
 
-<video src="video-etape-2-theragun.mp4" poster="80805c344584d5bd6cca2865df366b57.jpg" preload="metadata" muted="" loop="" playsinline="" aria-label="Theragun Pro sur le dos" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s ease"></video>
+<video poster="80805c344584d5bd6cca2865df366b57.jpg" preload="metadata" muted="" loop="" playsinline="" aria-label="Theragun Pro sur le dos" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s ease"></video>
 
-<video src="video-etape-3-massage-ventouses.mp4" poster="6f9c556a90153bdd61542382c7658098.jpg" preload="metadata" muted="" loop="" playsinline="" aria-label="Massage aux ventouses" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s ease"></video>
+<video poster="6f9c556a90153bdd61542382c7658098.jpg" preload="metadata" muted="" loop="" playsinline="" aria-label="Massage aux ventouses" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s ease"></video>
 
-<video src="video-etape-4-pose-ventouses.mp4" poster="4dda6a42ba8738b714f2b13bdf26acdd.jpg" preload="metadata" muted="" loop="" playsinline="" aria-label="Pose de ventouses en verre et en bambou" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s ease"></video>
+<video poster="4dda6a42ba8738b714f2b13bdf26acdd.jpg" preload="metadata" muted="" loop="" playsinline="" aria-label="Pose de ventouses en verre et en bambou" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s ease"></video>
 
 </div>
 </div>
@@ -476,16 +479,16 @@ header a[aria-label="Monsieur Cupping, accueil"]{padding-block:7px;margin-block:
 
 <!-- Formules -->
 <div class="mc-fade" style="display: flex; flex-wrap: wrap; background: #FAF7F2; border: 1px solid #E3D9CA">
-<div class="mc-zoom" style="flex: 1 1 440px; min-width: 0; position: relative; min-height: 600px; overflow: hidden; background: #F2ECE2">
+<div class="mc-zoom mc-fpic" style="flex: 1 1 440px; min-width: 0; position: relative; min-height: 600px; overflow: hidden; background: #F2ECE2">
 <template data-for="formules" data-as="f">
 <template data-if="f.on"><img loading="lazy" class="mc-fade" src="{{ f.img }}" alt="{{ f.alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></template>
 </template>
 </div>
-<div style="flex: 1 1 440px; min-width: 0; padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column">
-<div role="tablist" aria-label="Formules" style="display: flex; gap: 30px; border-bottom: 1px solid #E3D9CA; margin-bottom: 30px">
+<div class="mc-fbody" style="flex: 1 1 440px; min-width: 0; padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column">
+<div role="tablist" aria-label="Formules" class="mc-ftabs" style="display: flex; gap: 30px; border-bottom: 1px solid #E3D9CA; margin-bottom: 30px">
 <template data-for="formules" data-as="f">
-<template data-if="f.on"><button type="button" role="tab" aria-selected="true" onClick="{{ f.pick }}" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #161412; background: transparent; border: 0; border-bottom: 2px solid #B8925A; margin-bottom: -1px; padding: 4px 0 12px">{{ f.name }}</button></template>
-<template data-if="f.off"><button type="button" role="tab" aria-selected="false" onClick="{{ f.pick }}" class="mc-link" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #5A534B; background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 4px 0 12px">{{ f.name }}</button></template>
+<template data-if="f.on"><button type="button" role="tab" aria-selected="true" onClick="{{ f.pick }}" class="mc-ftab" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #161412; background: transparent; border: 0; border-bottom: 2px solid #B8925A; margin-bottom: -1px; padding: 4px 0 12px">{{ f.name }}</button></template>
+<template data-if="f.off"><button type="button" role="tab" aria-selected="false" onClick="{{ f.pick }}" class="mc-link mc-ftab" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #5A534B; background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 4px 0 12px">{{ f.name }}</button></template>
 </template>
 </div>
 <template data-for="formules" data-as="f">
@@ -633,7 +636,7 @@ class Component extends DCLogic {
       hero: 0, menu: false, group: '', bookOpen: false, copied: false, reviewsOpen: false, athlete: 0, athImg: 0,
       order: (() => { const a = Array.from({ length: 20 }, (_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; })(),
       formule: (() => { try { const h = (window.location.hash || '').slice(1); return ['basic', 'full', 'ultimate'].indexOf(h) >= 0 ? h : 'full'; } catch (e) { return 'full'; } })(),
-      story: 0, duree: 'semaine', collab: -1, ville: '', faq: -1,
+      story: 0, etapesVu: false, duree: 'semaine', collab: -1, ville: '', faq: -1,
       giftF: '', giftManque: false, giftTo: '', giftMsg: '',
       kind: 'full', lieu: 'place', pers: 1, opts: { jolt: false, pad: false, ventouses: false },
       locItem: 'total', locDuree: 'semaine', remise: 'place', avecSeance: false, sent: false,
@@ -644,6 +647,9 @@ class Component extends DCLogic {
     if (vers && vers.page === MC_PAGE) { Object.assign(this.state, vers.st); try { window.sessionStorage.removeItem('mc_vers'); } catch (e) {} }
   }
   componentDidMount() {
+    /* vidéos des étapes : chargées quand la section approche de l'écran (posters affichés jusque-là) */
+    this.voirEtapes = () => { if (!this.state.etapesVu) this.setState({ etapesVu: true }); };
+    try { const sec = document.getElementById('etapes'); if (sec && typeof IntersectionObserver !== 'undefined') { this.obsEtapes = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { this.voirEtapes(); this.obsEtapes.disconnect(); } }, { rootMargin: '400px 0px' }); this.obsEtapes.observe(sec); } else this.voirEtapes(); } catch (e) { this.voirEtapes(); }
     this.onEsc = (e) => { if (e.key === 'Escape' && (this.state.menu || this.state.bookOpen || this.state.reviewsOpen)) this.setState({ menu: false, bookOpen: false, reviewsOpen: false }); }; window.addEventListener('keydown', this.onEsc);
     this.tHero = setInterval(() => this.setState((s) => ({ hero: (s.hero + 1) % 5 })), 5500);
     this.onHash = () => { try { const h = (window.location.hash || '').slice(1); if (['basic', 'full', 'ultimate'].indexOf(h) >= 0) { this.setState({ formule: h, kind: h, chosen: true }); setTimeout(() => { const el = document.getElementById('seances'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 320); } } catch (e) {} };
@@ -784,7 +790,7 @@ class Component extends DCLogic {
       { kicker: 'Étape 2 · Le Theragun', title: 'La percussion, au plus profond.', text: 'Le Theragun Pro prend le relais sur le dos et l’arrière des jambes.', vid: B + 'video-etape-2-theragun.mp4', poster: B + '80805c344584d5bd6cca2865df366b57.jpg', alt: 'Theragun Pro sur le dos' },
       { kicker: 'Étape 3 · Le massage aux ventouses', title: 'Le verre qui glisse.', text: 'Les ventouses glissent sur la peau et étirent en douceur.', vid: B + 'video-etape-3-massage-ventouses.mp4', poster: B + '6f9c556a90153bdd61542382c7658098.jpg', alt: 'Massage aux ventouses' },
       { kicker: 'Étape 4 · La pose de ventouses', title: 'Et tout se relâche.', text: 'Les ventouses de verre et de bambou se posent. On termine au calme, avec mes conseils.', vid: B + 'video-etape-4-pose-ventouses.mp4', poster: B + '4dda6a42ba8738b714f2b13bdf26acdd.jpg', alt: 'Pose de ventouses en verre et en bambou' }
-    ].map((st, i) => ({ ...st, n: '0' + (i + 1), short: ['Massage', 'Theragun', 'Massage ventouses', 'Pose de ventouses'][i], on: s.story === i, off: s.story !== i, op: s.story === i ? 1 : 0, pre: s.story === i ? 'auto' : 'metadata', pick: () => this.setState({ story: i }), ref: (el) => { if (!el) return; el.muted = true; if (s.story === i) { if (!el._mcOn) { el._mcOn = true; try { el.currentTime = 0; } catch (e) {} } const pr = el.play && el.play(); if (pr && pr.catch) pr.catch(() => {}); } else { el._mcOn = false; if (el.pause && !el.paused) el.pause(); } } }));
+    ].map((st, i) => ({ ...st, vid: s.etapesVu ? st.vid : null, n: '0' + (i + 1), short: ['Massage', 'Theragun', 'Massage ventouses', 'Pose de ventouses'][i], on: s.story === i, off: s.story !== i, op: s.story === i ? 1 : 0, pre: s.story === i ? 'auto' : 'metadata', pick: () => this.setState({ story: i }), ref: (el) => { if (!el) return; el.muted = true; if (s.story === i) { if (!el._mcOn) { el._mcOn = true; try { el.currentTime = 0; } catch (e) {} } const pr = el.play && el.play(); if (pr && pr.catch) pr.catch(() => {}); } else { el._mcOn = false; if (el.pause && !el.paused) el.pause(); } } }));
 
     // ---------- Location ----------
     const durees = ['semaine', 'weekend'].map((k) => ({ k, label: DUREES[k].label, sub: DUREES[k].sub, on: s.duree === k, off: s.duree !== k, pick: () => this.setState({ duree: k, locDuree: k }) }));
