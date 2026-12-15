@@ -8,7 +8,7 @@
 /* avant le premier affichage : si une intro va se jouer, écran noir tout de suite (le site n'apparaît pas avant elle) */
 (function () {
   const K_SESSION = 'mc_intro_session', K_DATE = 'mc_intro_date', K_PASSAGE = 'mc_dernier_passage';
-  const DELAI = 30 * 24 * 3600 * 1000; /* intro complète : au plus une fois tous les 30 jours */
+  const DELAI = Infinity; /* intro complète : une seule fois par visiteur, ensuite la version courte (logo et nom) */
   const PAUSE = 30 * 60 * 1000; /* on vient de partir (moins de 30 min) : rien */
   const age = (k) => { try { const t = Number(localStorage.getItem(k)); return t > 0 ? Date.now() - t : Infinity; } catch (_) { return Infinity; } };
   /* 'complete', 'fin' (logo et nom seuls) ou null */
