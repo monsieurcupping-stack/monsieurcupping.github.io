@@ -330,5 +330,22 @@ class Component extends DCLogic {
 }
 
 </script>
+<!-- Statistiques de visite (GoatCounter, sans cookies) -->
+<script data-goatcounter="https://monsieurcupping.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  function suivi(nom){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:nom,title:nom,event:true});}}catch(e){}}
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('a,button'):null; if(!el)return;
+    var h=(el.getAttribute('href')||'').toLowerCase(), t=(el.textContent||'').trim().toLowerCase();
+    if(h.indexOf('wa.me')>-1){suivi(h.indexOf('?text=')>-1?'clic-whatsapp-reservation':'clic-whatsapp');}
+    else if(h.indexOf('tel:')===0){suivi('clic-telephone');}
+    else if(h.indexOf('ig.me')>-1||h.indexOf('instagram.com')>-1){suivi('clic-instagram');}
+    else if(h.indexOf('snapchat.com')>-1){suivi('clic-snapchat');}
+    else if(h.indexOf('tiktok.com')>-1){suivi('clic-tiktok');}
+    else if(t.indexOf('réserver')>-1){suivi('ouverture-reserver');}
+  },true);
+})();
+</script>
 </body>
 </html>
