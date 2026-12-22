@@ -94,6 +94,7 @@ h2{font-size:clamp(30px,8.4vw,40px)!important}
 .mc-dot{height:24px!important;padding:8px 0!important;background-clip:content-box!important}
 </style>
 <script src="dc.js"></script>
+<script src="mc-offre.js" defer></script>
 <style>
 /* v18 audit : accessibilité, sans changement visuel */
 :focus-visible{outline:2px solid #B8925A;outline-offset:3px}
@@ -514,6 +515,8 @@ class Component extends DCLogic {
 
     // ---------- Prix ----------
     const SEANCES = { basic: { name: 'Basic', p: [35, 35] }, full: { name: 'Full', p: [45, 40] }, ultimate: { name: 'Ultimate', p: [55, 50] } };
+    const MC_PROMO = Date.now() < new Date(2027, 0, 4).getTime(); /* promo de fin d’année : prix normaux automatiquement dès le 4 janvier */
+    if (MC_PROMO) SEANCES.full.p[0] = 40;
     const OPTS = [
       { k: 'jolt', icon: 'M8 2h6v11l6 4v4H8z M8 5.5h6 M8 9h6 M8 12.5h6', name: 'Bottes de compression Jolt', desc: 'Compression progressive des jambes, avec pad froid possible.', price: 20 },
       { k: 'pad', icon: 'M12 2v20 M3.3 7l17.4 10 M20.7 7L3.3 17 M9.5 3.5L12 6l2.5-2.5 M9.5 20.5L12 18l2.5 2.5', name: 'Pad froid', desc: 'Une touche de froid en fin de séance.', price: 5 },
@@ -528,6 +531,7 @@ class Component extends DCLogic {
       { k: 'jambes', tag: 'Jambes lourdes', name: 'Pack Jambes légères', text: 'Après une journée debout, on souffle.', items: ['Bottes de compression Jolt', 'Pads froids Jolt', 'Deux masques yeux (noir et blanc)'], det: [{ n: 'Bottes de compression Jolt', s: '6 chambres d’air par jambe · 6 programmes · pression réglable', p: 'Jambes légères après l’effort ou une journée debout.', star: true }, { n: 'Pads froids Jolt', s: 'Se glissent dans les bottes : froid + compression', p: 'Un vrai coup de frais après le sport ou la chaleur.' }, { n: 'Deux masques pour les yeux', s: 'Noir : chaleur + compression d’air · Blanc : chaud ou froid', p: 'Yeux reposés, une vraie pause loin des écrans.' }], img: 'pack-jambes.jpg', p: { semaine: 50, weekend: 50 }, caution: 150 },
       { k: 'total', tag: 'Le pack complet', name: 'L’Intégral', text: 'Votre rituel de récupération à la maison.', items: ['Bottes de compression et pads froids Jolt', 'Masseur nuque et épaules', 'Pistolet Renpho Thermacool', 'Deux masques yeux (noir et blanc)'], det: [{ n: 'Bottes de compression Jolt', s: '6 chambres d’air par jambe · 6 programmes · pression réglable', p: 'Jambes légères après l’effort ou une journée debout.', star: true }, { n: 'Pads froids Jolt', s: 'Se glissent dans les bottes : froid + compression', p: 'Un vrai coup de frais après le sport ou la chaleur.' }, { n: 'Masseur nuque et épaules', s: 'Billes shiatsu rotatives · chaleur · intensité réglable', p: 'Les tensions se relâchent, comme entre des mains.' }, { n: 'Pistolet Renpho Thermacool', s: '5 vitesses · 5 embouts · tête chaude ou froide', p: 'Muscles dénoués en quelques minutes.' }, { n: 'Deux masques pour les yeux', s: 'Noir : chaleur + compression d’air · Blanc : chaud ou froid', p: 'Yeux reposés, une vraie pause loin des écrans.' }], img: 'pack-integral.jpg', p: { semaine: 75, weekend: 75 }, unit: 90, caution: 250, star: true }
     ];
+    if (MC_PROMO) PACKS.forEach((x) => { x.avant = x.p.semaine; x.p = { semaine: x.p.semaine - 10, weekend: x.p.weekend - 10 }; x.unit = 0; });
     const packBy = (k) => PACKS.find((x) => x.k === k) || PACKS[2];
     const lieuData = [{ k: 'place', name: 'Sur place', fee: 0 }, { k: 'd15', name: 'Chez moi ≤ 15 km', fee: 5 }, { k: 'd25', name: 'Chez moi 15-25 km', fee: 10 }, { k: 'loin', name: 'Plus de 25 km (sur demande)', fee: 0, surDemande: true }];
 
@@ -535,7 +539,7 @@ class Component extends DCLogic {
     const groupsData = [
       { k: 'seances', label: 'Séances', hint: '3 formules', items: [
         { label: 'Basic', sub: '30-40 min · 35 €', href: 'seances.html#basic', st: { formule: 'basic' } },
-        { label: 'Full', sub: '45 min · 45 € · le plus choisi', href: 'seances.html#full', st: { formule: 'full' } },
+        { label: 'Full', sub: '45 min · ' + SEANCES.full.p[0] + ' € · ' + (MC_PROMO ? 'promo jusqu’au 3 janv.' : 'le plus choisi'), href: 'seances.html#full', st: { formule: 'full' } },
         { label: 'Ultimate', sub: '55-60 min · 55 €', href: 'seances.html#ultimate', st: { formule: 'ultimate' } },
         { label: 'Les bienfaits', sub: 'Ce que le cupping apporte', href: 'index.html#essentiel', st: {} },
         { label: 'Réserver ma séance', sub: 'Prix calculé en direct', href: 'reserver.html', st: {} } ] },
@@ -613,7 +617,7 @@ class Component extends DCLogic {
       { k: 'ultimate', badge: 'L’expérience complète', duree: '55 à 60 min', img: B + '9f3f9ebe9eb2e5fef70ab52b4ad491df.jpg', alt: 'Ventouse chauffée à la flamme pendant la séance',
         title: 'Une heure pour tout relâcher.', pitch: 'Tout le Full, plus le casque chauffant et l’avant du corps. Une heure entière, sans rien presser.',
         steps: [{ n: '01', t: 'Tout le contenu du Full', d: 'Massage, Theragun Pro, massage et pose de ventouses.' }, { n: '02', t: 'Casque chauffant massant', d: 'Chaleur douce et massage de la tête pendant la séance.' }, { n: '03', t: 'L’avant du corps', d: 'Pectoraux, épaules, bras : massage et ventouses pour un relâchement complet.' }] }
-    ].map((f, i) => ({ ...f, name: SEANCES[f.k].name, prix: SEANCES[f.k].p[0], duo: 'À deux : ' + SEANCES[f.k].p[1] + ' € par personne',
+    ].map((f, i) => ({ ...f, name: SEANCES[f.k].name, prix: SEANCES[f.k].p[0], isPromo: MC_PROMO && f.k === 'full', duo: 'À deux : ' + SEANCES[f.k].p[1] + ' € par personne',
       review: ordered[3 + i], on: s.formule === f.k, off: s.formule !== f.k,
       pick: () => this.setState({ formule: f.k, kind: f.k, chosen: true }), book: () => this.setState({ formule: f.k, kind: f.k, chosen: true }) }));
     const options = OPTS.map((o) => ({ icon: o.icon, name: o.name, desc: o.desc, price: '+' + o.price + ' €' }));
@@ -634,7 +638,7 @@ class Component extends DCLogic {
     const packs = PACKS.map((x) => ({ ...x, itemsLine: x.items.join(' · '), hasImg: !!x.img, noImg: !x.img, star: !!x.star, plain: !x.star,
       bg: x.star ? '#161412' : '#FFFFFF', fg: x.star ? '#FFFFFF' : '#161412', line: x.star ? 'rgba(255,255,255,0.14)' : '#E3D9CA',
       muted: x.star ? '#D9D2C7' : '#4A443D', accent: x.star ? '#E9D9B8' : '#7E5F2E',
-      items: x.items.map((it) => ({ t: it })), price: x.p[curDuree], per: DUREES[curDuree].per, hasUnit: !!x.unit, unit: x.unit || '', unitNote: x.unit ? 'Détente + Jambes séparés : ' + x.unit + ' € · ' : '',
+      items: x.items.map((it) => ({ t: it })), price: x.p[curDuree], isPromo: !!x.avant, avant: x.avant || '', per: DUREES[curDuree].per, hasUnit: !!x.unit, unit: x.unit || '', unitNote: x.unit ? 'Détente + Jambes séparés : ' + x.unit + ' € · ' : '',
       book: () => this.setState({ kind: 'location', locItem: x.k, locDuree: curDuree, chosen: true }) }));
     const locSteps = [
       { n: '01', t: 'Vous réservez', d: 'Un pack, pour la semaine ou le week-end.' },
@@ -804,7 +808,7 @@ class Component extends DCLogic {
       return {};
     };
     return {
-      menuOpen: s.menu, openMenu: () => this.setState({ menu: true, group: '' }), closeMenu: () => this.setState({ menu: false }), menuGroups,
+      menuOpen: s.menu, openMenu: () => this.setState({ menu: true, group: '' }), closeMenu: () => this.setState({ menu: false }), menuGroups, promo: MC_PROMO, noPromo: !MC_PROMO,
       heroPhotos: true, heroSlides,
       waHref: 'https://wa.me/33761831586?text=' + encodeURIComponent(bookMsg),
       lazyRef: (el) => {
